@@ -36,7 +36,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind Play CDN: suitable for preview; compile CSS before production deployment. -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -57,7 +57,7 @@
             }
           },
           fontFamily: {
-            display: ['Comfortaa', 'sans-serif'],
+            display:['Poppins','sans-serif'],
             sans: ['Inter', 'sans-serif']
           },
           boxShadow: {
@@ -127,7 +127,7 @@
       overflow-x: hidden;
     }
     h1, h2, h3, .font-brand {
-      font-family: 'Comfortaa', sans-serif;
+      font-family:'Poppins',sans-serif;
     }
     /* Give display headings a clearer semi-bold optical weight while preserving Comfortaa. */
     h1, h2, h3 {
@@ -216,7 +216,9 @@
     @media (prefers-reduced-motion: reduce) {
       .site-card-hover { transition: none; }
     }
-</style>
+  /* An Laundry typography: Poppins for all heading levels. */
+    h1,h2,h3,h4,h5,h6{font-family:'Poppins',sans-serif!important}
+  </style>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
