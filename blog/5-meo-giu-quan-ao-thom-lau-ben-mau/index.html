@@ -17,6 +17,48 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/faviconweb.png?v=20261129" />
   <link rel="shortcut icon" type="image/png" href="/assets/faviconweb.png?v=20261129" />
+  <!-- Tailwind CSS and shared An Laundry design tokens: required by the utility classes below. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00A9D2',
+              cyanHover: '#0092B6',
+              cyanSoft: '#E3F7FC',
+              navy: '#003154',
+              navyLight: '#084673',
+              ink: '#383838',
+              gray: '#E9E9EC',
+              bg: '#F7F9FC'
+            }
+          },
+          fontFamily: {
+            display: ['Poppins', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -5px rgba(0, 49, 84, 0.06)',
+            'cyan-glow': '0 12px 28px -6px rgba(0, 169, 210, 0.35)',
+            'navy-card': '0 20px 45px -12px rgba(0, 49, 84, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Fallback sizing keeps the brand mark contained even if the CDN is delayed. -->
+  <style>
+    header > div > a[aria-label="Trang chủ An Laundry"] img {
+      display: block;
+      width: auto;
+      height: 64px;
+      max-width: 250px;
+      object-fit: contain;
+    }
+  </style>
+
   <link rel="stylesheet" href="/assets/css/site-typography.css?v=20261129" />
   <link rel="canonical" href="https://www.anlaundry.com/blog/5-meo-giu-quan-ao-thom-lau-ben-mau/" />
   <meta property="og:url" content="https://www.anlaundry.com/blog/5-meo-giu-quan-ao-thom-lau-ben-mau/" />
