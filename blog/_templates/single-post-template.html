@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<!-- DEFAULT SINGLE POST TEMPLATE: Duplicate this file for new An Laundry articles; update SEO metadata, canonical URL, title, image, date, TOC, article body and related links. -->
 <html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#00A9D2" />
-  <title>5 mẹo giữ quần áo luôn thơm lâu và bền màu | Kiến thức giặt sấy An Laundry</title>
+  <title>{{POST_TITLE}} | An Laundry</title>
   <meta name="description" content="Khám phá 5 bí quyết phân loại, giặt sấy và bảo quản quần áo hằng ngày luôn sạch thơm, giữ phom dáng và bền màu như mới từ đội ngũ An Laundry." />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="vi_VN" />
@@ -37,7 +36,7 @@
             }
           },
           fontFamily: {
-            display: ['Poppins', 'sans-serif'],
+            display:['Poppins','sans-serif'],
             sans: ['Inter', 'sans-serif']
           },
           boxShadow: {
@@ -49,20 +48,9 @@
       }
     };
   </script>
-  <!-- Fallback sizing keeps the brand mark contained even if the CDN is delayed. -->
-  <style>
-    header > div > a[aria-label="Trang chủ An Laundry"] img {
-      display: block;
-      width: auto;
-      height: 64px;
-      max-width: 250px;
-      object-fit: contain;
-    }
-  </style>
-
   <link rel="stylesheet" href="/assets/css/site-typography.css?v=20261129" />
-  <link rel="canonical" href="https://www.anlaundry.com/blog/5-meo-giu-quan-ao-thom-lau-ben-mau/" />
-  <meta property="og:url" content="https://www.anlaundry.com/blog/5-meo-giu-quan-ao-thom-lau-ben-mau/" />
+  <link rel="canonical" href="https://www.anlaundry.com/blog/{{POST_SLUG}}/" />
+  <meta property="og:url" content="https://www.anlaundry.com/blog/{{POST_SLUG}}/" />
   <meta property="og:site_name" content="An Laundry" />
   <meta property="og:image" content="https://www.anlaundry.com/assets/thumnailwebsite.png?v=20261123-2" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -76,23 +64,20 @@
 
   <!-- 1. STICKY HEADER NAVIGATION -->
   <header class="sticky top-0 z-40 border-b border-brand-gray/80 bg-white/95 backdrop-blur-md transition-all">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto flex h-32 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
       <a href="/" class="group flex items-center" aria-label="Trang chủ An Laundry">
-        <img src="/assets/Logo%20An%20Laundry.svg?v=20261129" alt="An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày" class="h-16 w-auto max-w-[250px] object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
+        <img src="/assets/Logo%20An%20Laundry.svg?v=20261129" alt="An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày" class="h-28 w-auto max-w-[360px] object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[72px] sm:max-w-[280px]" fetchpriority="high" />
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden items-center gap-6 text-sm font-semibold text-brand-ink/80 lg:flex" aria-label="Điều hướng chính">
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-[#383838] lg:flex" aria-label="Điều hướng chính">
         <a href="/#services" class="transition hover:text-brand-cyan">Dịch vụ</a>
         <a href="/#pricing" class="transition hover:text-brand-cyan">Bảng giá</a>
         <a href="/#process" class="transition hover:text-brand-cyan">Quy trình</a>
         <a href="/#policies" class="transition hover:text-brand-cyan">Chính sách</a>
         <a href="/#locations" class="transition hover:text-brand-cyan">Chi nhánh</a>
         <a href="/#faq" class="transition hover:text-brand-cyan">Câu hỏi thường gặp</a>
-        <a href="/blog/" class="transition hover:text-brand-cyan">Kiến thức giặt sấy</a>
       </nav>
 
-      <!-- Hotline CTA & Mobile Menu Button -->
       <div class="flex items-center gap-3">
         <a href="tel:0839649049" class="hidden items-center gap-3 rounded-full bg-brand-cyan py-2 pl-5 pr-2 text-sm font-semibold text-white shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyanHover sm:inline-flex">
           <span>0839 649 049</span>
@@ -106,7 +91,6 @@
       </div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
     <nav id="mobileMenu" class="hidden border-t border-brand-gray bg-white px-4 py-3 lg:hidden" aria-label="Điều hướng di động">
       <div class="mx-auto grid max-w-7xl gap-1">
         <a href="/#services" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Dịch vụ</a>
@@ -114,8 +98,7 @@
         <a href="/#process" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Quy trình</a>
         <a href="/#policies" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Chính sách dịch vụ</a>
         <a href="/#locations" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Chi nhánh</a>
-        <a href="/#faq" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Câu hỏi thường gặp</a>
-        <a href="/blog/" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Kiến thức giặt sấy</a>
+        <a href="/#faq" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Câu hỏi thường gặp</a>\n        <a href="/blog/" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Kiến thức giặt sấy</a>
         <a href="tel:0839649049" class="mt-2 rounded-full bg-brand-cyan px-4 py-3 text-center text-sm font-bold text-white">Gọi An Laundry: 0839 649 049</a>
       </div>
     </nav>
@@ -451,7 +434,7 @@
   </main>
 
   <!-- 5. FOOTER -->
-  <footer class="bg-brand-navy pb-10 pt-14 text-white">
+  <footer class="mt-8 bg-brand-navy pb-10 pt-14 text-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-10 border-b border-white/15 pb-10 md:grid-cols-4">
         <div class="space-y-4 md:col-span-2">
@@ -463,19 +446,20 @@
         </div>
 
         <div>
-          <h3 class="font-display text-sm font-bold text-brand-cyan">Liên kết nhanh</h3>
+          <h3 class="font-display text-base font-bold text-brand-cyan">Điều hướng</h3>
           <div class="mt-4 grid gap-2 text-sm text-white/75">
-            <a href="/" class="transition hover:text-brand-cyan">Trang chủ</a>
-            <a href="/" class="transition hover:text-brand-cyan">Trang chủ</a>
             <a href="/#services" class="transition hover:text-brand-cyan">Dịch vụ</a>
             <a href="/#pricing" class="transition hover:text-brand-cyan">Bảng giá</a>
-            <a href="#top" class="transition hover:text-brand-cyan">Cẩm nang giặt sấy</a>
+            <a href="/#process" class="transition hover:text-brand-cyan">Quy trình</a>
+            <a href="/#policies" class="transition hover:text-brand-cyan">Chính sách</a>
             <a href="/#locations" class="transition hover:text-brand-cyan">Chi nhánh</a>
+            <a href="/#faq" class="transition hover:text-brand-cyan">Câu hỏi thường gặp</a>
+            <a href="/blog/" class="transition hover:text-brand-cyan">Kiến thức giặt sấy</a>
           </div>
         </div>
 
         <div>
-          <h3 class="font-display text-sm font-bold text-brand-cyan">Liên hệ và giờ hoạt động</h3>
+          <h3 class="font-display text-base font-bold text-brand-cyan">Liên hệ và giờ hoạt động</h3>
           <ul class="mt-4 space-y-2.5 text-sm text-white/75">
             <li>Hotline: <a href="tel:0839649049" class="font-semibold text-white hover:text-brand-cyan">0839 649 049</a></li>
             <li>Email: <a href="mailto:giatsayanlaundry@gmail.com" class="font-semibold text-white hover:text-brand-cyan">giatsayanlaundry@gmail.com</a></li>
