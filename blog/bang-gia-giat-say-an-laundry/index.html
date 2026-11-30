@@ -36,6 +36,17 @@
 body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
     h1,h2,h3{font-family:Poppins,sans-serif;font-weight:700}
     .article-content p{line-height:1.85;margin:0 0 1rem}
+    /* Keep every service/price table on the same two-column grid. */
+    .article-content table{width:100%;table-layout:fixed;border-collapse:collapse;margin:1.25rem 0}
+    .article-content table th:first-child,.article-content table td:first-child{width:62%}
+    .article-content table th:last-child,.article-content table td:last-child{width:38%}
+    .article-content table th,.article-content table td{padding:.9rem 1rem;vertical-align:middle;text-align:left;border-bottom:1px solid #E5E7EB;overflow-wrap:break-word}
+    .article-content table th:last-child,.article-content table td:last-child{font-weight:700}
+    @media(max-width:640px){
+      .article-content table th,.article-content table td{padding:.75rem .55rem;font-size:.9rem}
+      .article-content table th:first-child,.article-content table td:first-child{width:60%}
+      .article-content table th:last-child,.article-content table td:last-child{width:40%}
+    }
     .article-content h2{font-size:clamp(1.35rem,3vw,1.8rem);font-weight:700;line-height:1.4;color:#003154;margin:2.5rem 0 1rem}
     .article-content ul,.article-content ol{padding-left:1.4rem;margin:.65rem 0 1.25rem}
     .article-content ul{list-style:disc}
