@@ -4,6 +4,16 @@
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBWHC7CV"></script>
   <script>
+    // Home branch directory: live search and quick area filters.
+    (() => {
+      const search=document.getElementById('homeBranchSearch'), cards=[...document.querySelectorAll('[data-home-branch-card]')], filters=[...document.querySelectorAll('[data-home-branch-filter]')], empty=document.getElementById('homeBranchEmpty'), count=document.getElementById('branchCount');
+      let active='all';
+      const normalize=value=>value.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      function apply(){const q=normalize(search?.value||'');let n=0;cards.forEach(card=>{const hay=normalize((card.dataset.search||'')+' '+card.textContent);const show=(active==='all'||active===card.dataset.area)&&(!q||hay.includes(q));card.classList.toggle('hidden',!show);if(show)n++;});empty?.classList.toggle('hidden',n>0);if(count)count.innerHTML='<span class="h-2.5 w-2.5 rounded-full bg-brand-cyan"></span>Hiển thị '+n+' chi nhánh';}
+      filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.homeBranchFilter;filters.forEach(item=>{const selected=item===button;item.setAttribute('aria-pressed',String(selected));item.classList.toggle('bg-brand-cyan',selected);item.classList.toggle('text-white',selected);item.classList.toggle('shadow-sm',selected);item.classList.toggle('bg-[#EAF7FC]',!selected);item.classList.toggle('text-brand-navy',!selected);});apply();}));
+      search?.addEventListener('input',apply);
+    })();
+
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -646,62 +656,36 @@
     </section>
 
     <!-- 8. STORE LOCATIONS -->
-    <section id="locations" class="border-t border-brand-gray py-14 sm:py-20">
+    <section id="locations" class="bg-[#EAF7FC] py-14 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
-          <div>
-            <span class="mb-3 inline-block rounded-full bg-brand-cyanSoft px-3.5 py-1.5 text-xs font-bold tracking-wide text-brand-cyan">Hệ thống cửa hàng</span>
-            <h2 class="font-display text-3xl font-bold leading-tight text-[#383838] sm:text-4xl">Tìm cửa hàng <span class="whitespace-nowrap">An Laundry</span> gần bạn</h2>
-            <p class="mt-4 text-sm leading-7 text-[#383838] sm:text-base">Chọn chi nhánh thuận tiện để gửi và nhận quần áo. Thông tin địa chỉ và giờ hoạt động của từng cửa hàng được cập nhật trong danh sách bên cạnh.</p>
-
-          </div>
-
-          <div>
-            <div class="mb-5 flex items-center justify-between gap-4">
-              <h3 class="font-display text-xl font-bold text-[#383838] sm:text-2xl">Danh sách chi nhánh</h3>
-              <span class="shrink-0 rounded-full bg-brand-cyanSoft px-3 py-1.5 text-xs font-bold text-brand-cyan">An Laundry</span>
-            </div>
-
-            <div class="h-[390px] overflow-y-auto overscroll-contain pr-2" role="region" aria-label="Danh sách chi nhánh An Laundry" tabindex="0">
-              <ul class="space-y-4">
-              <li>
-                <article class="grid gap-5 rounded-3xl border border-brand-gray bg-white p-5 shadow-soft sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center site-card-hover">
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="rounded-full bg-brand-cyan px-3 py-1 text-xs font-bold text-white">01</span>
-                      <span class="text-xs font-semibold text-[#383838]/65">Chi nhánh Hiệp Bình</span>
-                    </div>
-                    <h4 class="mt-3 font-display text-xl font-bold text-[#383838]">An Laundry Hiệp Bình</h4>
-                    <p class="mt-2 text-sm leading-6 text-[#383838]"><strong>Địa chỉ:</strong> 18A Đường số 16, Khu phố 4, Hiệp Bình, TP. Hồ Chí Minh.</p>
-                    <p class="mt-1 text-sm leading-6 text-[#383838]"><strong>Giờ hoạt động:</strong> 07:00 – 21:00 hằng ngày.</p>
-                  </div>
-                  <div class="flex flex-wrap gap-2 border-t border-brand-gray pt-4 md:flex-col md:border-l md:border-t-0 md:pl-5 md:pt-0">
-                    <a href="https://maps.app.goo.gl/N79a1YXMELvoFzkD7?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-cyanHover sm:text-sm">Xem bản đồ <span aria-hidden="true">↗</span></a>
-                    <a href="tel:0839649049" class="inline-flex items-center justify-center gap-2 rounded-full border border-brand-gray bg-brand-bg px-5 py-2.5 text-xs font-semibold text-[#383838] transition hover:border-brand-cyan hover:text-brand-cyan">Gọi cửa hàng</a>
-                  </div>
-                </article>
-              </li>
-
-              <li>
-                <article class="grid gap-5 rounded-3xl border border-brand-gray bg-white p-5 shadow-soft sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center site-card-hover">
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="rounded-full bg-brand-cyan px-3 py-1 text-xs font-bold text-white">02</span>
-                      <span class="text-xs font-semibold text-[#383838]/65">Chi nhánh Hòa Hưng</span>
-                    </div>
-                    <h4 class="mt-3 font-display text-xl font-bold text-[#383838]">An Laundry Hòa Hưng</h4>
-                    <p class="mt-2 text-sm leading-6 text-[#383838]"><strong>Địa chỉ:</strong> 463B/84 Cách Mạng Tháng 8, Hòa Hưng, TP. Hồ Chí Minh.</p>
-                    <p class="mt-1 text-sm leading-6 text-[#383838]"><strong>Giờ hoạt động:</strong> 07:00 – 21:00 hằng ngày.</p>
-                  </div>
-                  <div class="flex flex-wrap gap-2 border-t border-brand-gray pt-4 md:flex-col md:border-l md:border-t-0 md:pl-5 md:pt-0">
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=463B%2F84%20C%C3%A1ch%20M%E1%BA%A1ng%20Th%C3%A1ng%208%2C%20H%C3%B2a%20H%C6%B0ng%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-cyanHover sm:text-sm">Xem bản đồ <span aria-hidden="true">↗</span></a>
-                    <a href="tel:0839649049" class="inline-flex items-center justify-center gap-2 rounded-full border border-brand-gray bg-brand-bg px-5 py-2.5 text-xs font-semibold text-[#383838] transition hover:border-brand-cyan hover:text-brand-cyan">Gọi cửa hàng</a>
-                  </div>
-                </article>
-              </li>
-              </ul>
+        <div class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div><span class="mb-3 inline-block text-xs font-bold uppercase tracking-[0.14em] text-brand-cyan sm:text-sm">Điểm giao nhận &amp; cửa hàng</span><h2 class="font-display text-3xl font-bold text-brand-navy sm:text-4xl">Hệ Thống Chi Nhánh Giặt Sấy</h2></div>
+          <div class="lg:text-right"><span id="branchCount" class="inline-flex items-center gap-2 rounded-full border border-brand-gray bg-white px-4 py-2 text-sm font-semibold text-brand-navy"><span class="h-2.5 w-2.5 rounded-full bg-brand-cyan"></span>Hiển thị 2 chi nhánh</span><p class="mt-2 text-sm text-brand-ink/70 sm:text-base">Tra cứu cửa hàng gần bạn hoặc đặt giao nhận tận cửa.</p></div>
+        </div>
+        <div class="rounded-[2rem] border border-[#DCEEF5] bg-white p-4 shadow-soft sm:p-6 lg:p-8">
+          <div class="mb-6 flex flex-col gap-4 border-b border-brand-gray pb-6 lg:flex-row lg:items-center lg:justify-between">
+            <label class="relative block w-full lg:max-w-[420px]"><span class="sr-only">Tìm tên cửa hàng, đường hoặc khu vực</span><svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-4-4"/></svg><input id="homeBranchSearch" type="search" placeholder="Tìm tên đường, phường, quận..." class="w-full rounded-2xl border border-transparent bg-[#EAF7FC] py-3.5 pl-12 pr-4 text-sm text-brand-navy outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:bg-white" /></label>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Lọc chi nhánh">
+              <button type="button" data-home-branch-filter="all" aria-pressed="true" class="home-branch-filter rounded-xl bg-brand-cyan px-4 py-3 text-sm font-semibold text-white shadow-sm">Tất cả</button>
+              <button type="button" data-home-branch-filter="hiep-binh" aria-pressed="false" class="home-branch-filter rounded-xl bg-[#EAF7FC] px-4 py-3 text-sm font-semibold text-brand-navy transition hover:bg-[#D9F0F8]">Hiệp Bình</button>
+              <button type="button" data-home-branch-filter="hoa-hung" aria-pressed="false" class="home-branch-filter rounded-xl bg-[#EAF7FC] px-4 py-3 text-sm font-semibold text-brand-navy transition hover:bg-[#D9F0F8]">Hòa Hưng</button>
             </div>
           </div>
+          <div id="homeBranchList" class="max-h-[580px] space-y-3 overflow-y-auto pr-1" role="region" aria-label="Danh sách chi nhánh An Laundry" tabindex="0">
+            <article data-home-branch-card data-area="hiep-binh" data-search="an laundry hiệp bình 18a đường số 16 khu phố 4 thành phố hồ chí minh thủ đức" class="flex flex-col justify-between gap-5 rounded-2xl border border-[#E8F1F5] p-5 transition hover:border-brand-cyan/40 hover:shadow-soft sm:p-6 xl:flex-row xl:items-center">
+              <div class="min-w-0"><div class="mb-2 flex flex-wrap items-center gap-3"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-bold text-brand-navy">CN 01</span><h3 class="font-display text-lg font-bold text-brand-navy sm:text-xl">An Laundry – Hiệp Bình</h3><span class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7FC] px-3 py-1 text-xs font-semibold text-brand-cyan"><span class="h-2 w-2 rounded-full bg-brand-cyan"></span>07:00 – 21:00</span></div>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 sm:text-base"><span class="inline-flex items-center gap-2"><svg class="h-5 w-5 shrink-0 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>18A Đường số 16, Khu phố 4, Hiệp Bình, TP. Hồ Chí Minh</span><a href="tel:0839649049" class="inline-flex items-center gap-2 font-semibold text-brand-navy hover:text-brand-cyan">☎ 0839 649 049</a></div>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-medium text-[#31596B]">Giặt sấy quần áo</span><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-medium text-[#31596B]">Giao nhận theo yêu cầu</span></div></div>
+              <div class="flex shrink-0 flex-wrap gap-2 xl:justify-end"><a href="tel:0839649049" class="inline-flex items-center justify-center rounded-xl bg-brand-cyan px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-cyanHover">Đặt giao nhận</a><a href="https://maps.app.goo.gl/N79a1YXMELvoFzkD7?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-[#EAF7FC] px-5 py-3 text-sm font-semibold text-brand-navy transition hover:bg-[#D9F0F8]">Bản đồ ↗</a></div>
+            </article>
+            <article data-home-branch-card data-area="hoa-hung" data-search="an laundry hòa hưng 463b 84 cách mạng tháng 8 thành phố hồ chí minh" class="flex flex-col justify-between gap-5 rounded-2xl border border-[#E8F1F5] p-5 transition hover:border-brand-cyan/40 hover:shadow-soft sm:p-6 xl:flex-row xl:items-center">
+              <div class="min-w-0"><div class="mb-2 flex flex-wrap items-center gap-3"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-bold text-brand-navy">CN 02</span><h3 class="font-display text-lg font-bold text-brand-navy sm:text-xl">An Laundry – Hòa Hưng</h3><span class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7FC] px-3 py-1 text-xs font-semibold text-brand-cyan"><span class="h-2 w-2 rounded-full bg-brand-cyan"></span>07:00 – 21:00</span></div>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 sm:text-base"><span class="inline-flex items-center gap-2"><svg class="h-5 w-5 shrink-0 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>463B/84 Cách Mạng Tháng 8, Hòa Hưng, TP. Hồ Chí Minh</span><a href="tel:0839649049" class="inline-flex items-center gap-2 font-semibold text-brand-navy hover:text-brand-cyan">☎ 0839 649 049</a></div>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-medium text-[#31596B]">Giặt sấy quần áo</span><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-medium text-[#31596B]">Giao nhận theo yêu cầu</span></div></div>
+              <div class="flex shrink-0 flex-wrap gap-2 xl:justify-end"><a href="tel:0839649049" class="inline-flex items-center justify-center rounded-xl bg-brand-cyan px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-cyanHover">Đặt giao nhận</a><a href="https://www.google.com/maps/search/?api=1&amp;query=463B%2F84%20C%C3%A1ch%20M%E1%BA%A1ng%20Th%C3%A1ng%208%2C%20H%C3%B2a%20H%C6%B0ng%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-[#EAF7FC] px-5 py-3 text-sm font-semibold text-brand-navy transition hover:bg-[#D9F0F8]">Bản đồ ↗</a></div>
+            </article>
+          </div>
+          <p id="homeBranchEmpty" class="hidden py-10 text-center text-sm text-slate-500">Không tìm thấy chi nhánh phù hợp. Hãy thử từ khóa khác.</p>
         </div>
       </div>
     </section>
