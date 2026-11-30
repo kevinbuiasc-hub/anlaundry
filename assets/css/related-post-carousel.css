@@ -1,0 +1,54 @@
+/* An Laundry — related-post carousel */
+.related-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 1px 0.65rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.related-track::-webkit-scrollbar { display: none; }
+.related-track > .related-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.related-carousel-control {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #0DADD2;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #033954;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.related-carousel-control:hover {
+  border-color: #033954;
+  background: #E7F7FC;
+}
+.related-carousel-control:focus-visible {
+  outline: 3px solid rgba(13, 173, 210, .28);
+  outline-offset: 2px;
+}
+@media (min-width: 640px) {
+  .related-track > .related-card { flex-basis: calc((100% - 1.25rem) / 2); }
+}
+@media (min-width: 1024px) {
+  .related-track > .related-card { flex-basis: calc((100% - 2.5rem) / 3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related-track { scroll-behavior: auto; }
+  .related-carousel-control { transition: none; }
+}
