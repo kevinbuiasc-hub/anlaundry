@@ -414,59 +414,91 @@
     </section>
 
     <!-- 4. PRICING AND ESTIMATOR -->
-    <section id="pricing" class="py-14 sm:py-20">
+    <section id="pricing" class="bg-white py-14 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div class="space-y-5 lg:col-span-6">
-            <span class="inline-block rounded-full bg-brand-cyanSoft px-3.5 py-1.5 text-xs font-bold tracking-wide text-brand-cyan">Bảng giá và ước tính chi phí</span>
-            <h2 class="font-display text-3xl font-bold text-[#383838] sm:text-4xl">Xác nhận chi phí tại quầy</h2>
-            <p class="text-sm leading-7 text-[#383838] sm:text-base">Chi phí giặt sấy được tính theo khối lượng quần áo thực tế. Nhân viên cân và thông báo chi phí để bạn xác nhận trước khi giặt.</p>
+        <div class="mb-10 text-center sm:mb-12">
+          <p class="mb-2 text-sm font-semibold uppercase tracking-[0.12em] text-brand-cyan">Minh bạch &amp; nhanh chóng</p>
+          <h2 class="font-display text-3xl font-bold text-brand-navy sm:text-4xl">Công Cụ Ước Tính Phí Giặt Ủi</h2>
+          <p class="mx-auto mt-3 max-w-3xl text-sm leading-7 text-brand-ink/75 sm:text-base">Chọn số lượng dự kiến để xem ngay chi phí và ưu đãi miễn phí giao nhận 2 chiều.</p>
+        </div>
 
-            <div class="space-y-3 rounded-3xl border border-brand-gray bg-white p-6 shadow-soft site-card-hover">
-              <div class="flex items-start justify-between gap-4 border-b border-brand-gray pb-3.5">
-                <div>
-                  <p class="font-display text-base font-bold text-brand-ink">Giặt sấy quần áo thông thường</p>
-                  <p class="mt-1 text-xs leading-5 text-brand-ink/65">Đã gồm giặt riêng từng đơn, sấy khô và gấp gọn.</p>
-                </div>
-                <span class="shrink-0 font-display text-lg font-bold text-brand-cyan">15.000đ/kg</span>
+        <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+          <div class="space-y-4 rounded-[2rem] bg-[#E7F6FC] p-4 sm:p-6 lg:col-span-7 lg:p-8">
+            <div class="flex flex-col justify-between gap-4 rounded-3xl bg-white p-5 sm:flex-row sm:items-center sm:px-6">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-brand-navy">Quần áo hằng ngày</h3>
+                <p class="mt-1 text-sm text-slate-500">18.000đ / kg (Giặt sấy gấp gọn)</p>
               </div>
-              <div class="flex items-start justify-between gap-4 pt-1">
-                <div>
-                  <p class="font-display text-base font-bold text-brand-ink">Chăn mền, ga giường và thú bông</p>
-                  <p class="mt-1 text-xs leading-5 text-brand-ink/65">Kiểm tra kích thước, chất liệu và báo giá trước khi giặt.</p>
-                </div>
-                <span class="shrink-0 rounded-full bg-brand-cyanSoft px-3 py-1 text-xs font-bold text-brand-cyan">Báo giá tại quầy</span>
+              <div class="flex shrink-0 items-center gap-4">
+                <button type="button" data-qty-change="clothes" data-delta="-1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F6FC] text-xl font-bold text-brand-navy transition hover:bg-[#D3EDF7]" aria-label="Giảm số kg quần áo">−</button>
+                <output id="qty-clothes" class="min-w-5 text-center font-display text-lg font-bold text-brand-navy" aria-live="polite">3</output>
+                <button type="button" data-qty-change="clothes" data-delta="1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan text-xl font-bold text-white transition hover:bg-brand-cyanHover" aria-label="Tăng số kg quần áo">+</button>
               </div>
             </div>
-          </div>
 
-          <div class="lg:col-span-6">
-            <div class="rounded-3xl border border-brand-gray bg-white p-6 shadow-soft sm:p-8 site-card-hover">
-              <h3 class="font-display text-xl font-bold text-brand-ink">Ước tính chi phí giặt sấy</h3>
-              <p class="mt-1 text-xs text-brand-ink/65 sm:text-sm">Chọn khối lượng quần áo để xem chi phí dự kiến.</p>
-              <div class="mt-6 space-y-5">
-                <div>
-                  <div class="mb-2 flex items-center justify-between">
-                    <label for="weightRange" class="text-sm font-semibold text-brand-ink">Khối lượng dự kiến</label>
-                    <output id="weightDisplay" for="weightRange" class="font-display text-base font-bold text-brand-cyan">5 kg</output>
-                  </div>
-                  <input id="weightRange" type="range" min="1" max="20" value="5" step="1" class="w-full" aria-label="Chọn khối lượng quần áo từ 1 đến 20 kg" />
-                  <div class="mt-1 flex justify-between text-[11px] text-brand-ink/55"><span>1 kg</span><span>10 kg</span><span>20 kg</span></div>
-                </div>
-
-                <div class="flex flex-col justify-between gap-4 rounded-2xl border border-brand-gray bg-brand-bg p-4 sm:flex-row sm:items-center site-card-hover">
-                  <div>
-                    <span class="block text-xs font-semibold text-brand-ink/65">Chi phí dự kiến · 15.000đ/kg</span>
-                    <output id="estimateTotal" class="font-display text-3xl font-bold text-brand-ink" aria-live="polite">75.000đ</output>
-                  </div>
-                  <a href="tel:0839649049" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan px-5 py-2.5 text-xs font-semibold text-white shadow-cyan-glow transition hover:bg-brand-cyanHover sm:text-sm">
-                    <span>Gọi cửa hàng</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-                <p class="text-xs leading-5 text-brand-ink/60">Chi phí cuối cùng được xác nhận sau khi cân tại quầy. Chăn mền, thú bông và sản phẩm đặc biệt có giá riêng.</p>
+            <div class="flex flex-col justify-between gap-4 rounded-3xl bg-white p-5 sm:flex-row sm:items-center sm:px-6">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-brand-navy">Chăn, Gia, Mền</h3>
+                <p class="mt-1 text-sm text-slate-500">55.000đ / cái (Giặt diệt khuẩn &amp; sấy bông)</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-4">
+                <button type="button" data-qty-change="bedding" data-delta="-1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F6FC] text-xl font-bold text-brand-navy transition hover:bg-[#D3EDF7]" aria-label="Giảm số chăn, ga, mền">−</button>
+                <output id="qty-bedding" class="min-w-5 text-center font-display text-lg font-bold text-brand-navy" aria-live="polite">0</output>
+                <button type="button" data-qty-change="bedding" data-delta="1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan text-xl font-bold text-white transition hover:bg-brand-cyanHover" aria-label="Tăng số chăn, ga, mền">+</button>
               </div>
             </div>
+
+            <div class="flex flex-col justify-between gap-4 rounded-3xl bg-white p-5 sm:flex-row sm:items-center sm:px-6">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-brand-navy">Áo Vest / Áo dài / Đầm</h3>
+                <p class="mt-1 text-sm text-slate-500">75.000đ / bộ (Giặt hấp giữ phom)</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-4">
+                <button type="button" data-qty-change="formal" data-delta="-1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F6FC] text-xl font-bold text-brand-navy transition hover:bg-[#D3EDF7]" aria-label="Giảm số bộ áo vest, áo dài, đầm">−</button>
+                <output id="qty-formal" class="min-w-5 text-center font-display text-lg font-bold text-brand-navy" aria-live="polite">0</output>
+                <button type="button" data-qty-change="formal" data-delta="1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan text-xl font-bold text-white transition hover:bg-brand-cyanHover" aria-label="Tăng số bộ áo vest, áo dài, đầm">+</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-4 rounded-3xl bg-white p-5 sm:flex-row sm:items-center sm:px-6">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-brand-navy">Giặt Khăn Spa</h3>
+                <p class="mt-1 text-sm text-slate-500">15.000đ / kg (Tẩy sạch tinh dầu, mềm bông)</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-4">
+                <button type="button" data-qty-change="spa" data-delta="-1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F6FC] text-xl font-bold text-brand-navy transition hover:bg-[#D3EDF7]" aria-label="Giảm số kg khăn spa">−</button>
+                <output id="qty-spa" class="min-w-5 text-center font-display text-lg font-bold text-brand-navy" aria-live="polite">0</output>
+                <button type="button" data-qty-change="spa" data-delta="1" class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan text-xl font-bold text-white transition hover:bg-brand-cyanHover" aria-label="Tăng số kg khăn spa">+</button>
+              </div>
+            </div>
+
+            <label class="flex cursor-pointer items-center justify-between gap-4 rounded-3xl bg-white p-5 sm:px-6">
+              <span>
+                <span class="block font-display text-base font-bold text-brand-navy">Gói Giặt Nhanh Lấy Liền 4 Giờ</span>
+                <span class="mt-1 block text-sm text-slate-500">Ưu tiên xử lý &amp; giao trả trong 4 tiếng (+20.000đ)</span>
+              </span>
+              <input id="expressService" type="checkbox" class="h-6 w-6 shrink-0 accent-[#0DADD2]" />
+            </label>
           </div>
+
+          <aside class="flex flex-col rounded-[2rem] bg-[#063B55] p-6 text-white shadow-lg sm:p-8 lg:col-span-5" aria-labelledby="estimate-title">
+            <div class="flex items-center justify-between gap-3 border-b border-white/15 pb-5">
+              <h3 id="estimate-title" class="font-display text-xl font-bold">Chi Tiết Tạm Tính</h3>
+              <span class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#42C2E0]">VND</span>
+            </div>
+            <div id="estimateLines" class="min-h-40 flex-1 divide-y divide-white/15">
+              <div class="flex items-center justify-between gap-3 py-5 text-sm"><span>Quần áo hằng ngày (3 kg)</span><strong>54.000đ</strong></div>
+            </div>
+            <div class="border-t border-white/15 pt-5">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-sm text-white/75">Tổng ước tính</span>
+                <output id="estimateTotal" class="font-display text-3xl font-bold text-brand-cyan sm:text-4xl" aria-live="polite">69.000đ</output>
+              </div>
+              <p id="deliveryMessage" class="mt-5 rounded-2xl bg-white/10 px-4 py-3 text-sm leading-6 text-white/80">Chọn thêm <strong class="text-white">46.000đ</strong> để được <strong class="text-white">Miễn phí giao nhận 2 chiều!</strong></p>
+              <a href="tel:0839649049" class="mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-brand-cyan px-5 py-4 text-center text-base font-bold text-white shadow-cyan-glow transition hover:bg-brand-cyanHover">Đặt lịch với mức giá này</a>
+              <p class="mt-4 text-center text-xs leading-5 text-white/60">Chi phí là mức ước tính. Cửa hàng sẽ xác nhận số lượng và tình trạng sản phẩm trước khi tiếp nhận.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -814,31 +846,60 @@
       });
     });
 
-    // Laundry price estimator: 15,000 VND per kg for regular clothing service.
+    // Interactive price estimator based on the service prices shown in the pricing section.
+    const estimateQuantities = { clothes: 3, bedding: 0, formal: 0, spa: 0 };
+    const estimatePrices = {
+      clothes: { label: 'Quần áo hằng ngày', unit: 'kg', price: 18000 },
+      bedding: { label: 'Chăn, ga, mền', unit: 'cái', price: 55000 },
+      formal: { label: 'Áo Vest / Áo dài / Đầm', unit: 'bộ', price: 75000 },
+      spa: { label: 'Giặt Khăn Spa', unit: 'kg', price: 15000 }
+    };
+    const estimateMoney = (amount) => `${amount.toLocaleString('vi-VN')}đ`;
+
     function calculateEstimate() {
-      const slider = document.getElementById('weightRange');
-      const weightDisplay = document.getElementById('weightDisplay');
-      const estimateTotal = document.getElementById('estimateTotal');
-      if (!slider || !weightDisplay || !estimateTotal) return;
+      const lines = [];
+      let subtotal = 0;
+      Object.entries(estimatePrices).forEach(([key, item]) => {
+        const quantity = estimateQuantities[key];
+        const output = document.getElementById(`qty-${key}`);
+        if (output) output.textContent = quantity;
+        if (quantity > 0) {
+          const amount = quantity * item.price;
+          subtotal += amount;
+          lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">${item.label} (${quantity} ${item.unit})</span><strong class="shrink-0">${estimateMoney(amount)}</strong></div>`);
+        }
+      });
 
-      const weight = Number.parseInt(slider.value, 10);
-      if (!Number.isFinite(weight)) return;
+      const express = document.getElementById('expressService')?.checked || false;
+      if (express) lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">Gói giặt nhanh 4 giờ</span><strong class="shrink-0">${estimateMoney(20000)}</strong></div>`);
 
-      const min = Number.parseFloat(slider.min) || 0;
-      const max = Number.parseFloat(slider.max) || 100;
-      const progress = max > min ? ((weight - min) / (max - min)) * 100 : 0;
-      slider.style.setProperty('--range-progress', `${progress}%`);
-
-      const total = weight * 15000;
-      weightDisplay.textContent = `${weight} kg`;
-      estimateTotal.textContent = `${total.toLocaleString('vi-VN')}đ`;
+      const deliveryFee = subtotal >= 100000 ? 0 : 15000;
+      lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">Phí giao nhận 2 chiều</span><strong class="shrink-0 ${deliveryFee===0?'text-brand-cyan':''}">${deliveryFee===0?'Miễn phí':estimateMoney(deliveryFee)}</strong></div>`);
+      const estimateLines = document.getElementById('estimateLines');
+      const totalOutput = document.getElementById('estimateTotal');
+      const deliveryMessage = document.getElementById('deliveryMessage');
+      if (estimateLines) estimateLines.innerHTML = lines.join('');
+      if (totalOutput) totalOutput.textContent = estimateMoney(subtotal + (express ? 20000 : 0) + deliveryFee);
+      if (deliveryMessage) {
+        if (subtotal >= 100000) {
+          deliveryMessage.innerHTML = 'Đơn hàng đã đủ điều kiện <strong class="text-white">Miễn phí giao nhận 2 chiều!</strong>';
+        } else {
+          deliveryMessage.innerHTML = `Chọn thêm <strong class="text-white">${estimateMoney(100000-subtotal)}</strong> để được <strong class="text-white">Miễn phí giao nhận 2 chiều!</strong>`;
+        }
+      }
     }
 
-    const weightRange = document.getElementById('weightRange');
-    if (weightRange) {
-      weightRange.addEventListener('input', calculateEstimate);
-      calculateEstimate();
-    }
+    document.querySelectorAll('[data-qty-change]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.qtyChange;
+        const delta = Number(button.dataset.delta);
+        if (!(key in estimateQuantities)) return;
+        estimateQuantities[key] = Math.max(0, estimateQuantities[key] + delta);
+        calculateEstimate();
+      });
+    });
+    document.getElementById('expressService')?.addEventListener('change', calculateEstimate);
+    calculateEstimate();
 
     // Accessible FAQ accordion
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
