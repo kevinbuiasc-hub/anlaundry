@@ -34,6 +34,7 @@
   line-height: 1;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
+.related-carousel-control[hidden] { display: none; }
 .related-carousel-control:hover {
   border-color: #033954;
   background: #E7F7FC;
