@@ -81,6 +81,7 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
   }
   </script>
   <link rel="stylesheet" href="/assets/css/site-typography.css?v=20261129" />
+  <link rel="stylesheet" href="/assets/css/related-post-carousel.css?v=20261130" />
 </head>
 <body class="antialiased">
 <header class="sticky top-0 z-40 border-b border-brand-gray/80 bg-white/95 backdrop-blur-md transition-all">
@@ -191,12 +192,16 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
       </div>
     </article>
 
-    <section class="mt-12 border-t border-brand-gray pt-9 sm:mt-14" aria-labelledby="related-reading-heading">
+    <section data-related-carousel class="mt-12 border-t border-brand-gray pt-9 sm:mt-14" aria-labelledby="related-reading-heading">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2 id="related-reading-heading" class="font-display text-2xl font-bold tracking-tight text-brand-navy sm:text-[27px]">Nên đọc thêm</h2>
-        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-bold text-brand-cyan transition hover:text-brand-navy">Xem tất cả bài viết <span aria-hidden="true">→</span></a>
+        <div class="flex items-center gap-2">
+          <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-bold text-brand-cyan transition hover:text-brand-navy">Xem tất cả bài viết <span aria-hidden="true">→</span></a>
+          <button type="button" class="related-carousel-control" data-related-prev aria-label="Bài viết trước">‹</button>
+          <button type="button" class="related-carousel-control" data-related-next aria-label="Bài viết tiếp theo">›</button>
+        </div>
       </div>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="related-track" data-related-track role="region" aria-label="Các bài viết nên đọc thêm" aria-roledescription="carousel" tabindex="0">
 
         <article class="related-card min-w-0 overflow-hidden rounded-xl border border-brand-gray bg-white shadow-sm transition hover:shadow-md site-card-hover">
           <a href="/blog/uu-dai-10-phan-tram-hoc-sinh-sinh-vien/" class="group block" aria-label="Đọc bài viết Ưu đãi 10% dành cho học sinh, sinh viên">
@@ -375,5 +380,6 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
       });
     });
   </script>
+  <script src="/assets/js/related-post-carousel.js?v=20261130" defer></script>
 </body>
 </html>
