@@ -4,15 +4,6 @@
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBWHC7CV"></script>
   <script>
-    // Home branch directory: live search and quick area filters.
-    (() => {
-      const search=document.getElementById('homeBranchSearch'), cards=[...document.querySelectorAll('[data-home-branch-card]')], filters=[...document.querySelectorAll('[data-home-branch-filter]')], empty=document.getElementById('homeBranchEmpty'), count=document.getElementById('branchCount');
-      let active='all';
-      const normalize=value=>value.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      function apply(){const q=normalize(search?.value||'');let n=0;cards.forEach(card=>{const hay=normalize((card.dataset.search||'')+' '+card.textContent);const show=(active==='all'||active===card.dataset.area)&&(!q||hay.includes(q));card.classList.toggle('hidden',!show);if(show)n++;});empty?.classList.toggle('hidden',n>0);if(count)count.innerHTML='<span class="h-2.5 w-2.5 rounded-full bg-brand-cyan"></span>Hiển thị '+n+' chi nhánh';}
-      filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.homeBranchFilter;filters.forEach(item=>{const selected=item===button;item.setAttribute('aria-pressed',String(selected));item.classList.toggle('bg-brand-cyan',selected);item.classList.toggle('text-white',selected);item.classList.toggle('shadow-sm',selected);item.classList.toggle('bg-[#EAF7FC]',!selected);item.classList.toggle('text-brand-navy',!selected);});apply();}));
-      search?.addEventListener('input',apply);
-    })();
 
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -884,6 +875,16 @@
     });
     document.getElementById('expressService')?.addEventListener('change', calculateEstimate);
     calculateEstimate();
+
+    // Home branch directory: live search and quick area filters.
+    (() => {
+      const search=document.getElementById('homeBranchSearch'), cards=[...document.querySelectorAll('[data-home-branch-card]')], filters=[...document.querySelectorAll('[data-home-branch-filter]')], empty=document.getElementById('homeBranchEmpty'), count=document.getElementById('branchCount');
+      let active='all';
+      const normalize=value=>value.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      function apply(){const q=normalize(search?.value||'');let n=0;cards.forEach(card=>{const hay=normalize((card.dataset.search||'')+' '+card.textContent);const show=(active==='all'||active===card.dataset.area)&&(!q||hay.includes(q));card.classList.toggle('hidden',!show);if(show)n++;});empty?.classList.toggle('hidden',n>0);if(count)count.innerHTML='<span class="h-2.5 w-2.5 rounded-full bg-brand-cyan"></span>Hiển thị '+n+' chi nhánh';}
+      filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.homeBranchFilter;filters.forEach(item=>{const selected=item===button;item.setAttribute('aria-pressed',String(selected));item.classList.toggle('bg-brand-cyan',selected);item.classList.toggle('text-white',selected);item.classList.toggle('shadow-sm',selected);item.classList.toggle('bg-[#EAF7FC]',!selected);item.classList.toggle('text-brand-navy',!selected);});apply();}));
+      search?.addEventListener('input',apply);
+    })();
 
     // Accessible FAQ accordion
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
