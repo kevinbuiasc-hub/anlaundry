@@ -602,5 +602,46 @@
     });
   })();
 </script>
+<script>
+  // Active table-of-contents highlighting, matching the approved single-post sample.
+  (function () {
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    if (!tocLinks.length) return;
+
+    const tocTargets = tocLinks
+      .map((link) => {
+        const href = link.getAttribute('href') || '';
+        if (!href.startsWith('#')) return null;
+        const target = document.getElementById(decodeURIComponent(href.slice(1)));
+        return target ? { link, target } : null;
+      })
+      .filter(Boolean);
+
+    function updateActiveToc() {
+      let current = null;
+      tocTargets.forEach((item) => {
+        if (item.target.getBoundingClientRect().top <= 160) {
+          current = item;
+        }
+      });
+
+      tocTargets.forEach((item) => {
+        const isActive = item === current;
+        item.link.classList.toggle('bg-brand-cyanSoft', isActive);
+        item.link.classList.toggle('text-brand-cyan', isActive);
+        item.link.classList.toggle('font-semibold', isActive);
+        if (isActive) {
+          item.link.setAttribute('aria-current', 'location');
+        } else {
+          item.link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveToc, { passive: true });
+    window.addEventListener('resize', updateActiveToc);
+    updateActiveToc();
+  })();
+</script>
 </body>
 </html>
