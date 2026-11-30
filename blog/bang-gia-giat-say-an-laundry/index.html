@@ -30,12 +30,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { brand: { cyan:'#00A9D2', navy:'#003154', ink:'#383838', bg:'#F7F9FC', gray:'#E9E9EC' } }, fontFamily: { display:['Poppins','sans-serif'], sans:['Inter','sans-serif'] } } } };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00A9D2',
+              cyanHover: '#0092B6',
+              cyanSoft: '#E3F7FC',
+              navy: '#003154',
+              navyLight: '#084673',
+              ink: '#383838',
+              gray: '#E9E9EC',
+              bg: '#F7F9FC'
+            }
+          },
+          fontFamily: {
+            display:['Poppins','sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -5px rgba(0, 49, 84, 0.06)',
+            'cyan-glow': '0 12px 28px -6px rgba(0, 169, 210, 0.35)',
+            'navy-card': '0 20px 45px -12px rgba(0, 49, 84, 0.28)'
+          }
+        }
+      }
+    };
   </script>
   <style>
-body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
-    h1,h2,h3{font-family:Poppins,sans-serif;font-weight:700}
-    .article-content p{line-height:1.85;margin:0 0 1rem}
+.article-content p{line-height:1.85;margin:0 0 1rem}
     /* Keep every service/price table on the same two-column grid. */
     .article-content table{width:100%;table-layout:fixed;border-collapse:collapse;margin:1.25rem 0}
     .article-content table th:first-child,.article-content table td:first-child{width:62%}
