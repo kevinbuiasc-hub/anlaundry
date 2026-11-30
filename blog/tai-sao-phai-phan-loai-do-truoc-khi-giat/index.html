@@ -131,28 +131,43 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
       </div>
     </nav>
   </header>
-  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-500">
-      <a class="hover:text-brand-cyan" href="/">Trang chủ</a><span class="mx-2">/</span><a class="text-brand-navy hover:text-brand-cyan" href="/blog/">Kiến thức giặt sấy</a>
-    </nav>
-
-
-    <article class="overflow-hidden rounded-3xl border border-brand-gray bg-white shadow-sm">
-      <div class="border-b border-brand-gray bg-gradient-to-br from-cyan-50 to-white px-6 py-9 sm:px-10 sm:py-12">
-        <a href="/blog/" class="mb-3 inline-block text-sm font-bold uppercase tracking-wider text-brand-cyan hover:text-brand-navy">Kiến thức giặt sấy</a>
-        <h1 class="max-w-4xl text-3xl leading-tight text-brand-navy sm:text-4xl">Tại sao phải phân loại đồ trước khi giặt?</h1>
-        <p class="mt-5 max-w-3xl text-base leading-8 text-gray-600">Phân loại quần áo trước khi giặt là bước nhỏ nhưng quan trọng, giúp lựa chọn cách chăm sóc phù hợp với màu sắc, chất liệu và tình trạng từng món đồ.</p>
-        <p class="mt-4 text-xs text-gray-500">An Laundry · Kiến thức chăm sóc quần áo · 27/11/2026 · 6 phút đọc</p>
-        <figure class="mt-7 overflow-hidden rounded-2xl">
-          <img src="https://www.anlaundry.com/assets/giat-rieng-tung-don.png?v=20261127" alt="Quần áo được phân loại và giặt riêng tại An Laundry" class="block h-auto w-full object-cover" fetchpriority="high" />
+  <main id="top">
+    <section class="border-b border-brand-gray bg-white pb-10 pt-8 sm:pb-14 sm:pt-11">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Đường dẫn bài viết" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-brand-ink/60 sm:text-sm">
+          <a href="/" class="transition hover:text-brand-cyan">Trang chủ</a><span aria-hidden="true">/</span>
+          <a href="/blog/" class="transition hover:text-brand-cyan">Kiến thức giặt sấy</a><span aria-hidden="true">/</span>
+          <span class="font-semibold text-brand-cyan">Mẹo chăm sóc quần áo</span>
+        </nav>
+        <div class="mb-4 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="rounded-full bg-brand-cyanSoft px-3.5 py-1 font-bold text-brand-cyan">Mẹo chăm sóc quần áo</span>
+          <span class="text-brand-ink/60">•</span><time class="text-brand-ink/70">27/11/2026</time>
+          <span class="text-brand-ink/60">•</span><span class="text-brand-ink/70">6 phút đọc</span>
+        </div>
+        <h1 class="font-display text-2xl font-bold leading-[1.24] tracking-tight text-brand-ink sm:text-4xl lg:text-[42px]">Tại sao phải phân loại đồ trước khi giặt?</h1>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-brand-ink/75 sm:text-lg">Phân loại quần áo trước khi giặt giúp hạn chế lem màu, xơ vải và ảnh hưởng đến chất liệu. Tìm hiểu cách phân loại đúng cách.</p>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-brand-gray pt-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-cyanSoft text-brand-cyan" aria-hidden="true"><span class="text-lg font-bold">A</span></div>
+            <div><p class="text-sm font-bold text-brand-ink">Đội ngũ An Laundry</p><p class="text-xs text-brand-ink/65">Chia sẻ kinh nghiệm giặt sấy thực tế</p></div>
+          </div>
+          <button type="button" id="copyPostLinkBtn" class="inline-flex items-center gap-2 rounded-full border border-brand-gray bg-brand-bg px-4 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-cyan hover:text-brand-cyan sm:text-sm">Sao chép liên kết</button>
+        </div>
+        <figure class="mt-8 overflow-hidden rounded-3xl border border-brand-gray bg-brand-cyanSoft shadow-soft">
+          <div class="aspect-[16/9] w-full overflow-hidden"><img src="https://www.anlaundry.com/assets/giat-rieng-tung-don.png?v=20261127" alt="Quần áo được phân loại và giặt riêng tại An Laundry" class="h-full w-full object-cover object-center" fetchpriority="high" /></div>
         </figure>
       </div>
-      <div class="article-content px-6 py-8 text-[15px] sm:px-10 sm:py-10 sm:text-base">
+    </section>
+    <section class="py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <article class="space-y-8 rounded-3xl border border-brand-gray bg-white p-6 shadow-soft sm:p-10 lg:col-span-8">
+            <div class="article-content text-[15px] leading-8 text-brand-ink/85 sm:text-base">
         <p>Bạn có bao giờ thắc mắc tại sao quần áo trắng sau khi giặt lại bị ngả màu, áo tối màu xuất hiện nhiều xơ vải hoặc một số món đồ nhanh mất dáng?</p>
         <p>Nguyên nhân đôi khi không nằm ở máy giặt hay nước giặt, mà bắt đầu từ một bước rất đơn giản: <strong>phân loại quần áo trước khi giặt.</strong></p>
         <p>Đây là công đoạn thường dễ bị bỏ qua, nhưng lại có vai trò quan trọng trong việc bảo vệ màu sắc, chất liệu và hình dáng trang phục.</p>
 
-        <h2>1. Điều gì có thể xảy ra nếu giặt chung tất cả quần áo?</h2>
+        <h2 id="post-section-1">1. Điều gì có thể xảy ra nếu giặt chung tất cả quần áo?</h2>
         <p>Mỗi món quần áo có thể khác nhau về màu sắc, chất liệu, độ dày và hướng dẫn chăm sóc. Vì vậy, không phải tất cả đều phù hợp để giặt chung trong một mẻ.</p>
         <p>Khi bỏ quần áo trắng, đồ tối màu, vải mỏng và vải dày vào cùng một lần giặt, một số vấn đề có thể xảy ra:</p>
         <ul>
@@ -163,13 +178,13 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
         </ul>
         <p>Đáng chú ý, một khi quần áo bị lem màu hoặc sợi vải bị hư tổn, việc khắc phục không phải lúc nào cũng đơn giản.</p>
 
-        <h2>2. Vì sao không nên bỏ qua bước phân loại?</h2>
+        <h2 id="post-section-2">2. Vì sao không nên bỏ qua bước phân loại?</h2>
         <p>Giặt giũ không chỉ là làm sạch bụi bẩn. Quần áo còn cần được chăm sóc phù hợp để hạn chế những ảnh hưởng không mong muốn trong quá trình giặt và sấy.</p>
         <p>Hãy thử hình dung một chiếc áo trắng được giặt cùng quần áo màu mới, hoặc một chiếc áo len mỏng được giặt chung với nhiều món đồ denim dày và nặng.</p>
         <p>Nếu không chú ý đến màu sắc và đặc tính chất liệu, nguy cơ lem màu, bám xơ hoặc ma sát không phù hợp có thể tăng lên.</p>
         <p>Vì vậy, phân loại trước khi giặt là bước chuẩn bị cần thiết để lựa chọn chương trình giặt và cách chăm sóc phù hợp hơn.</p>
 
-        <h2>3. Cách phân loại quần áo trước khi giặt đúng cách</h2>
+        <h2 id="post-section-3">3. Cách phân loại quần áo trước khi giặt đúng cách</h2>
         <p>Không cần chia quần áo thành quá nhiều nhóm phức tạp. Có thể bắt đầu bằng những nguyên tắc cơ bản sau:</p>
         <h3>Phân loại theo màu sắc</h3>
         <p>Đây là bước quan trọng giúp hạn chế tình trạng màu từ quần áo này truyền sang quần áo khác.</p>
@@ -204,7 +219,7 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
         </ul>
         <p>Khi các món đồ có hướng dẫn khác nhau, cần ưu tiên cách chăm sóc phù hợp với món đồ cần được bảo vệ nhiều nhất thay vì áp dụng một chế độ chung cho tất cả.</p>
 
-        <h2>4. Những việc nên kiểm tra trước khi cho quần áo vào máy</h2>
+        <h2 id="post-section-4">4. Những việc nên kiểm tra trước khi cho quần áo vào máy</h2>
         <p>Sau khi phân loại, đừng quên kiểm tra một số chi tiết nhỏ:</p>
         <p><strong>Kiểm tra túi quần áo:</strong> Lấy tiền, giấy, chìa khóa và các vật dụng còn sót lại ra khỏi túi.</p>
         <p><strong>Kéo khóa và đóng móc:</strong> Đóng khóa kéo, cài móc phù hợp để hạn chế mắc vào những món đồ khác.</p>
@@ -212,14 +227,14 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
         <p><strong>Kiểm tra khối lượng giặt:</strong> Không nên cho quá nhiều quần áo vào máy vượt quá tải trọng khuyến nghị.</p>
         <p>Những bước chuẩn bị này giúp quá trình giặt được thực hiện phù hợp hơn và hạn chế các sự cố không cần thiết.</p>
 
-        <h2>5. An Laundry chú trọng bước kiểm tra và phân loại quần áo</h2>
+        <h2 id="post-section-5">5. An Laundry chú trọng bước kiểm tra và phân loại quần áo</h2>
         <p>Tại An Laundry, quần áo được kiểm tra, phân loại và cân tại quầy trước khi tiếp nhận giặt.</p>
         <p>Khối lượng và chi phí được thông báo để khách hàng xác nhận trước khi thực hiện. Mỗi đơn hàng được giặt riêng, không giặt chung với đơn của khách hàng khác.</p>
         <p>Dịch vụ giặt sấy quần áo thông thường có mức giá <strong>15.000đ/kg</strong>, bao gồm giặt, sấy và gấp gọn.</p>
         <p>Đối với chăn mền, thú bông và các sản phẩm đặc biệt, cửa hàng kiểm tra tình trạng, chất liệu và thông báo giá trước khi thực hiện.</p>
         <p>Việc kiểm tra thông tin ngay từ khâu tiếp nhận giúp xác định rõ nhu cầu chăm sóc và trao đổi trước với khách hàng khi có những điểm cần lưu ý.</p>
 
-        <h2>6. Kết luận: Phân loại đúng giúp chăm sóc quần áo tốt hơn</h2>
+        <h2 id="post-section-6">6. Kết luận: Phân loại đúng giúp chăm sóc quần áo tốt hơn</h2>
         <p>Phân loại quần áo trước khi giặt là một bước nhỏ nhưng có ý nghĩa quan trọng.</p>
         <p>Tách riêng theo màu sắc, chất liệu, mức độ bẩn và kiểm tra nhãn hướng dẫn sẽ giúp hạn chế nguy cơ lem màu, bám xơ và chăm sóc không phù hợp với từng loại vải.</p>
         <p>Thay vì gom tất cả quần áo vào một mẻ giặt, hãy dành thời gian kiểm tra và phân loại trước khi bắt đầu.</p>
@@ -229,75 +244,30 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
           <p class="mb-0">Tham khảo <a href="/#pricing">bảng giá</a> và <a href="/#locations">tìm chi nhánh</a> An Laundry thuận tiện cho bạn.</p>
         </div>
       </div>
-    </article>
-
-
-
-    <section data-related-carousel class="mt-12 border-t border-brand-gray pt-9 sm:mt-14" aria-labelledby="related-reading-heading">
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="related-reading-heading" class="font-display text-2xl font-bold tracking-tight text-brand-navy sm:text-[27px]">Nên đọc thêm</h2>
-        <div class="flex items-center gap-2">
-          <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-bold text-brand-cyan transition hover:text-brand-navy">Xem tất cả bài viết <span aria-hidden="true">→</span></a>
-          <button type="button" class="related-carousel-control" data-related-prev aria-label="Bài viết trước">‹</button>
-          <button type="button" class="related-carousel-control" data-related-next aria-label="Bài viết tiếp theo">›</button>
+            <div class="border-t border-brand-gray pt-6">
+              <p class="text-sm font-semibold text-brand-ink">An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày.</p>
+              <a href="/blog/" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand-cyan hover:text-brand-navy">Xem thêm kiến thức giặt sấy <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <aside class="space-y-6 lg:col-span-4">
+            <div class="sticky top-28 rounded-3xl border border-brand-gray bg-white p-5 shadow-soft">
+              <h2 class="font-display text-lg font-bold text-brand-navy">Trong bài viết này</h2>
+              <nav class="mt-4 space-y-1" aria-label="Mục lục bài viết"><a href="#post-section-1" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">1. 1. Điều gì có thể xảy ra nếu giặt chung tất cả quần áo?</a>
+<a href="#post-section-2" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">2. 2. Vì sao không nên bỏ qua bước phân loại?</a>
+<a href="#post-section-3" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">3. 3. Cách phân loại quần áo trước khi giặt đúng cách</a>
+<a href="#post-section-4" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">4. 4. Những việc nên kiểm tra trước khi cho quần áo vào máy</a>
+<a href="#post-section-5" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">5. 5. An Laundry chú trọng bước kiểm tra và phân loại quần áo</a>
+<a href="#post-section-6" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">6. 6. Kết luận: Phân loại đúng giúp chăm sóc quần áo tốt hơn</a></nav>
+              <div class="mt-6 rounded-2xl bg-brand-cyanSoft p-4">
+                <p class="font-display text-base font-bold text-brand-navy">Cần hỗ trợ giặt sấy?</p>
+                <p class="mt-2 text-sm leading-6 text-brand-ink/75">Liên hệ An Laundry để được tư vấn dịch vụ phù hợp.</p>
+                <a href="tel:0839649049" class="mt-3 inline-flex rounded-full bg-brand-cyan px-4 py-2 text-sm font-bold text-white">0839 649 049</a>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
-      <div class="related-track" data-related-track role="region" aria-label="Các bài viết nên đọc thêm" aria-roledescription="carousel" tabindex="0"><article class="related-card min-w-0 overflow-hidden rounded-xl border border-brand-gray bg-white shadow-sm transition hover:shadow-md site-card-hover"><a href="/blog/bang-gia-giat-say-an-laundry/" class="group block" aria-label="Đọc bài viết Bảng giá giặt sấy An Laundry"><div class="h-48 overflow-hidden bg-[#E7F7FC] sm:h-52"><img src="https://www.anlaundry.com/assets/images/Ba%CC%89ng%20gia%CC%81%20gia%CC%A3%CC%86t%20sa%CC%82%CC%81y%20An%20Laundry.jpg" alt="Bảng giá dịch vụ giặt sấy An Laundry" class="related-thumb h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="mb-2 text-[11px] font-bold uppercase tracking-[0.055em] text-brand-cyan">Bảng giá dịch vụ</p><h3 class="mb-2 min-h-[50px] font-display text-lg font-bold leading-[1.38] tracking-tight text-brand-navy">Bảng giá giặt sấy An Laundry mới nhất</h3><p class="mb-4 min-h-[64px] text-[13px] leading-[1.65] text-gray-600">Cập nhật đơn giá giặt sấy, giặt khăn spa, giặt hấp và dịch vụ chăn ga, rèm, thảm.</p><span class="inline-flex items-center gap-2 text-[13px] font-bold text-brand-cyan">Đọc bài viết <span aria-hidden="true">→</span></span></div></a></article>
-
-        <article class="related-card min-w-0 overflow-hidden rounded-xl border border-brand-gray bg-white shadow-sm transition hover:shadow-md site-card-hover">
-          <a href="/blog/uu-dai-10-phan-tram-hoc-sinh-sinh-vien/" class="group block" aria-label="Đọc bài viết Ưu đãi 10% dành cho học sinh, sinh viên">
-            <div class="h-48 overflow-hidden bg-[#E7F7FC] sm:h-52"><img src="https://www.anlaundry.com/assets/images/uu-dai-sinh-vien.png?v=20261130" alt="Ưu đãi giặt sấy 10% dành cho học sinh, sinh viên tại An Laundry" class="related-thumb h-full w-full object-cover" width="1648" height="928" loading="lazy" /></div>
-            <div class="p-5">
-              <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.055em] text-brand-cyan">Kiến thức giặt sấy</p>
-              <h3 class="mb-2 min-h-[50px] font-display text-lg font-bold leading-[1.38] tracking-tight text-brand-navy">Ưu đãi 10% dành cho học sinh, sinh viên</h3>
-              <p class="mb-4 min-h-[64px] text-[13px] leading-[1.65] text-gray-600">Học sinh, sinh viên được giảm 10% dịch vụ giặt sấy trên toàn hệ thống khi xuất trình thẻ sinh viên.</p>
-              <span class="inline-flex items-center gap-2 text-[13px] font-bold text-brand-cyan transition group-hover:text-brand-navy">Đọc bài viết <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="related-card min-w-0 overflow-hidden rounded-xl border border-brand-gray bg-white shadow-sm transition hover:shadow-md site-card-hover">
-          <a href="/blog/giat-say-tiet-kiem-bao-nhieu-thoi-gian-moi-tuan/" class="group block" aria-label="Đọc bài viết Giặt sấy giúp bạn tiết kiệm bao nhiêu thời gian?">
-            <div class="h-48 overflow-hidden bg-[#E7F7FC] sm:h-52"><img src="https://www.anlaundry.com/assets/tiet-kiem-thoi-gian-giat-say.png?v=20261125-2" alt="Hình minh họa tiết kiệm thời gian giặt sấy tại An Laundry" class="related-thumb h-full w-full object-cover" width="1648" height="928" loading="lazy" /></div>
-            <div class="p-5">
-              <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.055em] text-brand-cyan">Kiến thức giặt sấy</p>
-              <h3 class="mb-2 min-h-[50px] font-display text-lg font-bold leading-[1.38] tracking-tight text-brand-navy">Giặt sấy giúp bạn tiết kiệm bao nhiêu thời gian?</h3>
-              <p class="mb-4 min-h-[64px] text-[13px] leading-[1.65] text-gray-600">Tìm hiểu cách tự ước tính thời gian dành cho giặt giũ và những công đoạn dịch vụ có thể hỗ trợ.</p>
-              <span class="inline-flex items-center gap-2 text-[13px] font-bold text-brand-cyan transition group-hover:text-brand-navy">Đọc bài viết <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="related-card min-w-0 overflow-hidden rounded-xl border border-brand-gray bg-white shadow-sm transition hover:shadow-md site-card-hover">
-          <a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="group block" aria-label="Đọc bài viết Một đơn giặt tại An Laundry trải qua những bước nào?">
-            <div class="h-48 overflow-hidden bg-[#E7F7FC] sm:h-52"><img src="https://www.anlaundry.com/assets/quy-trinh-giat-say-an-laundry.png?v=20261125" alt="Quy trình giặt sấy tại An Laundry" class="related-thumb h-full w-full object-cover" width="1648" height="928" loading="lazy" /></div>
-            <div class="p-5">
-              <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.055em] text-brand-cyan">Kiến thức giặt sấy</p>
-              <h3 class="mb-2 min-h-[50px] font-display text-lg font-bold leading-[1.38] tracking-tight text-brand-navy">Một đơn giặt tại An Laundry trải qua những bước nào?</h3>
-              <p class="mb-4 min-h-[64px] text-[13px] leading-[1.65] text-gray-600">Tìm hiểu 4 bước tiếp nhận, kiểm tra và báo giá, giặt riêng từng đơn, sấy gấp gọn và nhận đồ tại quầy.</p>
-              <span class="inline-flex items-center gap-2 text-[13px] font-bold text-brand-cyan transition group-hover:text-brand-navy">Đọc bài viết <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="related-card min-w-0 overflow-hidden rounded-xl border border-brand-gray bg-white shadow-sm transition hover:shadow-md site-card-hover">
-          <a href="/blog/vi-sao-quan-ao-giat-xong-van-co-mui-hoi/" class="group block" aria-label="Đọc bài viết Vì sao quần áo giặt xong vẫn có mùi hôi?">
-            <div class="h-48 overflow-hidden bg-[#E7F7FC] sm:h-52"><img src="https://www.anlaundry.com/assets/Quan-ao-co%CC%81-mu%CC%80i-ho%CC%82i.png?v=20261125-2" alt="Minh họa nguyên nhân khiến quần áo giặt xong vẫn có mùi hôi" class="related-thumb h-full w-full object-cover" width="1648" height="928" loading="lazy" /></div>
-            <div class="p-5">
-              <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.055em] text-brand-cyan">Kiến thức giặt sấy</p>
-              <h3 class="mb-2 min-h-[50px] font-display text-lg font-bold leading-[1.38] tracking-tight text-brand-navy">Vì sao quần áo giặt xong vẫn có mùi hôi?</h3>
-              <p class="mb-4 min-h-[64px] text-[13px] leading-[1.65] text-gray-600">Tìm hiểu 5 nguyên nhân thường gặp và cách xử lý để quần áo sạch, khô thoáng hơn.</p>
-              <span class="inline-flex items-center gap-2 text-[13px] font-bold text-brand-cyan transition group-hover:text-brand-navy">Đọc bài viết <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </article>
-      </div>
     </section>
-
-    <div class="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl bg-brand-navy p-6 text-white sm:flex-row sm:p-8">
-      <div><h2 class="font-display text-xl font-bold">Bạn đang cần giặt sấy?</h2><p class="mt-2 text-sm text-white/80">Tham khảo bảng giá và tìm chi nhánh An Laundry thuận tiện cho bạn.</p></div>
-      <div class="flex flex-wrap gap-3"><a href="/#pricing" class="rounded-full bg-brand-cyan px-5 py-3 text-sm font-bold text-white">Xem bảng giá</a><a href="/#locations" class="rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white">Tìm chi nhánh</a></div>
-    </div>
   </main>
 <footer class="mt-8 bg-brand-navy pb-10 pt-14 text-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
