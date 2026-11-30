@@ -564,7 +564,9 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
   // Shared single-post interactions used across all An Laundry articles.
   (function () {
     const progress = document.getElementById('readingProgress');
-    const copyButton = document.getElementById('copyPostLinkBtn');
+    const copyButtons = ['copyPostLinkBtn', 'copyPostLinkBtnBottom']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
     function updateProgress() {
       if (!progress) return;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -574,16 +576,18 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
     updateProgress();
-    if (copyButton) {
-      copyButton.addEventListener('click', async function () {
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async function () {
         try {
           await navigator.clipboard.writeText(window.location.href);
-          copyButton.textContent = 'Đã sao chép liên kết';
+          const label = button.querySelector('span') || button;
+          label.textContent = 'Đã sao chép liên kết';
         } catch (error) {
-          copyButton.textContent = 'Không thể sao chép';
+          const label = button.querySelector('span') || button;
+          label.textContent = 'Không thể sao chép';
         }
       });
-    }
+    });
   })();
 </script>
 </body>
