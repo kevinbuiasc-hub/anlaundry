@@ -117,37 +117,89 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
   </header>
 
   <main id="top">
+    <!-- 2. ARTICLE HEADER & FEATURED IMAGE -->
     <section class="border-b border-brand-gray bg-white pb-10 pt-8 sm:pb-14 sm:pt-11">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
         <nav aria-label="Đường dẫn bài viết" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-brand-ink/60 sm:text-sm">
-          <a href="/" class="transition hover:text-brand-cyan">Trang chủ</a><span aria-hidden="true">/</span>
-          <a href="/blog/" class="transition hover:text-brand-cyan">Kiến thức giặt sấy</a><span aria-hidden="true">/</span>
+          <a href="/" class="transition hover:text-brand-cyan">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog/" class="transition hover:text-brand-cyan">Kiến thức giặt sấy</a>
+          <span aria-hidden="true">/</span>
           <span class="font-semibold text-brand-cyan">Kiến thức giặt sấy</span>
         </nav>
+
+        <!-- Category Badge & Reading Meta -->
         <div class="mb-4 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
           <span class="rounded-full bg-brand-cyanSoft px-3.5 py-1 font-bold text-brand-cyan">Kiến thức giặt sấy</span>
-          
-          <span class="text-brand-ink/60">•</span><span class="text-brand-ink/70">5 phút đọc</span>
+          <span class="text-brand-ink/60">•</span>
+          <time class="text-brand-ink/70"></time>
+          <span class="text-brand-ink/60">•</span>
+          <span class="inline-flex items-center gap-1.5 text-brand-ink/70">
+            <svg class="h-4 w-4 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+            5 phút đọc
+          </span>
         </div>
-        <h1 class="font-display text-2xl font-bold leading-[1.24] tracking-tight text-brand-ink sm:text-4xl lg:text-[42px]">Vì sao quần áo giặt xong vẫn có mùi hôi? 5 nguyên nhân và cách khắc phục hiệu quả</h1>
-        <p class="mt-4 max-w-3xl text-base leading-relaxed text-brand-ink/75 sm:text-lg">Tìm hiểu 5 nguyên nhân khiến quần áo giặt xong vẫn có mùi hôi, cách khắc phục và khi nào nên sử dụng dịch vụ giặt sấy An Laundry.</p>
+
+        <!-- Post Title -->
+        <h1 class="font-display text-2xl font-bold leading-[1.24] tracking-tight text-brand-ink sm:text-4xl lg:text-[42px]">
+          Vì sao quần áo giặt xong vẫn có mùi hôi? 5 nguyên nhân và cách khắc phục hiệu quả
+        </h1>
+
+        <!-- Excerpt / Lead Summary -->
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-brand-ink/75 sm:text-lg">
+          Tìm hiểu 5 nguyên nhân khiến quần áo giặt xong vẫn có mùi hôi, cách khắc phục và khi nào nên sử dụng dịch vụ giặt sấy An Laundry.
+        </p>
+
+        <!-- Author & Share Toolbar -->
         <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-brand-gray pt-5">
           <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-cyanSoft text-brand-cyan" aria-hidden="true"><span class="text-lg font-bold">A</span></div>
-            <div><p class="text-sm font-bold text-brand-ink">Đội ngũ An Laundry</p><p class="text-xs text-brand-ink/65">Chia sẻ kinh nghiệm giặt sấy thực tế</p></div>
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-cyanSoft text-brand-cyan" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 44 50" fill="none"><path d="M22 4C22 4 6 21.2 6 32.5C6 41.3366 13.1634 48 22 48C30.8366 48 38 41.3366 38 32.5C38 21.2 22 4 22 4Z" stroke="currentColor" stroke-width="4.5"/><path d="M22 23.5C22.45 27.6 24.4 29.55 28.5 30C24.4 30.45 22.45 32.4 22 36.5C21.55 32.4 19.6 30.45 15.5 30C19.6 29.55 21.55 27.6 22 23.5Z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-brand-ink">Đội ngũ An Laundry</p>
+              <p class="text-xs text-brand-ink/65">Chia sẻ kinh nghiệm giặt sấy thực tế</p>
+            </div>
           </div>
-          <button type="button" id="copyPostLinkBtn" class="inline-flex items-center gap-2 rounded-full border border-brand-gray bg-brand-bg px-4 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-cyan hover:text-brand-cyan sm:text-sm">Sao chép liên kết</button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="copyPostLinkBtn" class="inline-flex items-center gap-2 rounded-full border border-brand-gray bg-brand-bg px-4 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-cyan hover:text-brand-cyan sm:text-sm">
+              <svg class="h-4 w-4 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              <span>Sao chép liên kết</span>
+            </button>
+          </div>
         </div>
+
+        <!-- Hero Featured Image -->
         <figure class="mt-8 overflow-hidden rounded-3xl border border-brand-gray bg-brand-cyanSoft shadow-soft">
-          <div class="aspect-[16/9] w-full overflow-hidden"><img src="https://www.anlaundry.com/assets/Quan-ao-co%CC%81-mu%CC%80i-ho%CC%82i.png?v=20261125-2" alt="Giỏ quần áo chất đống hóa thành quái vật, minh họa tình trạng quần áo có mùi hôi – An Laundry" class="h-full w-full object-cover object-center" fetchpriority="high" /></div>
+          <div class="aspect-[16/9] w-full overflow-hidden">
+            <img
+              src="https://www.anlaundry.com/assets/Quan-ao-co%CC%81-mu%CC%80i-ho%CC%82i.png?v=20261125-2"
+              alt="Giỏ quần áo chất đống hóa thành quái vật, minh họa tình trạng quần áo có mùi hôi – An Laundry"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="bg-brand-bg px-5 py-3 text-xs text-brand-ink/70">Thông tin và hướng dẫn chăm sóc quần áo từ An Laundry.</figcaption>
         </figure>
       </div>
     </section>
+
+    <!-- 3. TWO-COLUMN ARTICLE CONTENT + STICKY SIDEBAR -->
     <section class="py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <!-- Main Reading Column (8 cols) -->
           <article class="space-y-8 rounded-3xl border border-brand-gray bg-white p-6 shadow-soft sm:p-10 lg:col-span-8">
-            <div class="article-content text-[15px] leading-8 text-brand-ink/85 sm:text-base">
+            <!-- Key Takeaways Box -->
+            <div class="rounded-2xl border border-brand-cyan/30 bg-brand-cyanSoft/60 p-5 sm:p-6">
+              <p class="font-display text-base font-bold text-brand-navy">Tóm tắt nhanh nội dung bài viết</p>
+              <ul class="mt-3 space-y-2 text-sm leading-6 text-brand-ink/85"><li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan" aria-hidden="true"></span><span>1. Vì sao quần áo giặt xong vẫn có mùi hôi?</span></li>
+<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan" aria-hidden="true"></span><span>2. Vì sao chỉ dùng nước xả vải không giải quyết được mùi hôi?</span></li>
+<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan" aria-hidden="true"></span><span>3. An Laundry giúp bạn chăm sóc quần áo như thế nào?</span></li></ul>
+            </div>
+            <div class="article-content space-y-6 text-base leading-8 text-brand-ink/85">
+              
         <p>Bạn vừa lấy quần áo ra khỏi máy giặt, tưởng rằng mọi thứ đã sạch sẽ, nhưng khi mặc lên vẫn cảm thấy mùi ẩm mốc, mùi mồ hôi hoặc mùi khó chịu?</p>
         <p>Thậm chí, có những bộ quần áo vừa giặt xong còn thơm nhưng chỉ sau vài giờ mặc lại xuất hiện mùi hôi.</p>
         <p>Đây là tình trạng khá phổ biến trong sinh hoạt hằng ngày. Điều đáng nói là nguyên nhân không phải lúc nào cũng nằm ở nước giặt hay nước xả vải.</p>
@@ -238,27 +290,161 @@ body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}
         </div>
 
         <p class="text-sm text-gray-500">Lưu ý: Hiệu quả xử lý mùi phụ thuộc vào chất liệu, tình trạng quần áo và nguyên nhân gây mùi. Không phải mọi vết bẩn hoặc mùi hôi đều có thể loại bỏ hoàn toàn.</p>
-      </div>
-            <div class="border-t border-brand-gray pt-6">
-              <p class="text-sm font-semibold text-brand-ink">An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày.</p>
-              <a href="/blog/" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand-cyan hover:text-brand-navy">Xem thêm kiến thức giặt sấy <span aria-hidden="true">→</span></a>
+      
             </div>
+            <!-- Tags & Bottom Share Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-brand-gray pt-6">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold text-brand-ink/65">Chủ đề:</span>
+                <span class="rounded-full bg-brand-bg px-3 py-1 text-xs font-medium text-brand-ink/80">Giặt sấy hằng ngày</span>
+                <span class="rounded-full bg-brand-bg px-3 py-1 text-xs font-medium text-brand-ink/80">Bảo quản quần áo</span>
+                <span class="rounded-full bg-brand-bg px-3 py-1 text-xs font-medium text-brand-ink/80">Mẹo gia đình</span>
+              </div>
+
+              <button type="button" id="copyPostLinkBtnBottom" class="inline-flex items-center gap-2 rounded-full bg-brand-cyanSoft px-4 py-2 text-xs font-bold text-brand-cyan transition hover:bg-brand-cyan hover:text-white">
+                <span>Chia sẻ bài viết</span>
+              </button>
+            
           </article>
+
+          <!-- Sticky Right Sidebar (4 cols) -->
           <aside class="space-y-6 lg:col-span-4">
-            <div class="sticky top-28 rounded-3xl border border-brand-gray bg-white p-5 shadow-soft">
-              <h2 class="font-display text-lg font-bold text-brand-navy">Trong bài viết này</h2>
-              <nav class="mt-4 space-y-1" aria-label="Mục lục bài viết"><a href="#post-section-1" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">1. 1. Vì sao quần áo giặt xong vẫn có mùi hôi?</a>
-<a href="#post-section-2" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">2. 2. Vì sao chỉ dùng nước xả vải không giải quyết được mùi hôi?</a>
-<a href="#post-section-3" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">3. 3. An Laundry giúp bạn chăm sóc quần áo như thế nào?</a>
-<a href="#post-section-4" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">4. 4. Khi nào bạn nên sử dụng dịch vụ giặt sấy?</a>
-<a href="#post-section-5" class="block rounded-lg px-3 py-2 text-sm leading-6 text-brand-ink/75 transition hover:bg-brand-cyanSoft hover:text-brand-navy">5. 5. An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày.</a></nav>
-              <div class="mt-6 rounded-2xl bg-brand-cyanSoft p-4">
-                <p class="font-display text-base font-bold text-brand-navy">Cần hỗ trợ giặt sấy?</p>
-                <p class="mt-2 text-sm leading-6 text-brand-ink/75">Liên hệ An Laundry để được tư vấn dịch vụ phù hợp.</p>
-                <a href="tel:0839649049" class="mt-3 inline-flex rounded-full bg-brand-cyan px-4 py-2 text-sm font-bold text-white">0839 649 049</a>
+            <div class="space-y-6 lg:sticky lg:top-28">
+              <!-- Table of Contents -->
+              <nav aria-label="Mục lục bài viết" class="rounded-3xl border border-brand-gray bg-white p-6 shadow-soft">
+                <h2 class="font-display text-base font-bold text-brand-ink">Mục lục bài viết</h2>
+                <ol class="mt-4 space-y-2.5 text-sm text-brand-ink/75"><li><a href="#post-section-1" class="toc-link block rounded-lg px-2.5 py-1.5 transition hover:bg-brand-cyanSoft hover:text-brand-cyan">1. 1. Vì sao quần áo giặt xong vẫn có mùi hôi?</a></li>
+<li><a href="#post-section-2" class="toc-link block rounded-lg px-2.5 py-1.5 transition hover:bg-brand-cyanSoft hover:text-brand-cyan">2. 2. Vì sao chỉ dùng nước xả vải không giải quyết được mùi hôi?</a></li>
+<li><a href="#post-section-3" class="toc-link block rounded-lg px-2.5 py-1.5 transition hover:bg-brand-cyanSoft hover:text-brand-cyan">3. 3. An Laundry giúp bạn chăm sóc quần áo như thế nào?</a></li>
+<li><a href="#post-section-4" class="toc-link block rounded-lg px-2.5 py-1.5 transition hover:bg-brand-cyanSoft hover:text-brand-cyan">4. 4. Khi nào bạn nên sử dụng dịch vụ giặt sấy?</a></li>
+<li><a href="#post-section-5" class="toc-link block rounded-lg px-2.5 py-1.5 transition hover:bg-brand-cyanSoft hover:text-brand-cyan">5. 5. An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày.</a></li></ol>
+              </nav>
+
+              <!-- Service Quick Card -->
+              <div class="rounded-3xl bg-brand-navy p-6 text-white shadow-navy-card">
+                <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-brand-cyan">Dịch vụ tại cửa hàng</span>
+                <h3 class="mt-3 font-display text-xl font-bold leading-snug">Bận rộn không kịp phơi đồ?</h3>
+                <p class="mt-2.5 text-sm leading-6 text-white/80">
+                  Mang quần áo đến An Laundry để được cân minh bạch tại quầy, giặt riêng từng đơn, sấy khô và gấp gọn.
+                </p>
+                <div class="mt-4 rounded-2xl border border-white/15 bg-white/10 p-3.5">
+                  <p class="text-xs text-white/75">Giặt sấy quần áo thông thường</p>
+                  <p class="font-display text-2xl font-bold text-brand-cyan">15.000đ/kg</p>
+                  <p class="mt-1 text-xs text-white/75">Mở cửa 07:00 – 21:00 hằng ngày</p>
+                </div>
+                <div class="mt-5 flex flex-col gap-2.5">
+                  <a href="tel:0839649049" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan px-5 py-3 text-sm font-bold text-white shadow-cyan-glow transition hover:bg-brand-cyanHover">
+                    <span>Gọi ngay: 0839 649 049</span>
+                  </a>
+                  <a href="/#locations" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20">
+                    Xem địa chỉ 2 chi nhánh
+                  </a>
+                </div>
               </div>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RELATED POSTS SECTION -->
+    <section id="related-posts" class="border-t border-brand-gray bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="mb-2 inline-block rounded-full bg-brand-cyanSoft px-3.5 py-1 text-xs font-bold text-brand-cyan">Đọc thêm</span>
+            <h2 class="font-display text-2xl font-bold text-brand-ink sm:text-3xl">Bài viết cùng chuyên mục</h2>
+          </div>
+          <a href="/blog/" class="text-sm font-semibold text-brand-cyan hover:underline">Xem tất cả bài viết →</a>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Related Card 1 -->
+          <article class="flex flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft">
+              <img
+                src="https://images.pexels.com/photos/4959878/pexels-photo-4959878.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F7FC/003154?text=Phan+Loai+Quan+Ao';"
+                alt="Chuẩn bị giỏ quần áo trước khi mang đi giặt sấy"
+                class="h-full w-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-brand-ink/60">
+                  <span class="font-bold text-brand-cyan">Hướng dẫn</span>
+                  <span>•</span>
+                  <span>3 phút đọc</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
+                  <a href="/blog/tai-sao-phai-phan-loai-do-truoc-khi-giat/" class="transition hover:text-brand-cyan">Cần lưu ý gì trước khi mang quần áo ra tiệm giặt sấy?</a>
+                </h3>
+                <p class="mt-2 text-sm leading-6 text-brand-ink/75">
+                  Kiểm tra túi áo, ghi chú các vết bẩn đặc biệt và cách ước tính khối lượng đồ trước khi gửi tại quầy.
+                </p>
+              </div>
+              <a href="/blog/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline">Đọc bài viết →</a>
+            </div>
+          </article>
+
+          <!-- Related Card 2 -->
+          <article class="flex flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft">
+              <img
+                src="https://images.pexels.com/photos/7772177/pexels-photo-7772177.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F7FC/003154?text=Cham+Soc+Chan+Men';"
+                alt="Nhân viên kiểm tra chất liệu vải trước khi giặt"
+                class="h-full w-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-brand-ink/60">
+                  <span class="font-bold text-brand-cyan">Chăm sóc đồ lớn</span>
+                  <span>•</span>
+                  <span>4 phút đọc</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
+                  <a href="/blog/" class="transition hover:text-brand-cyan">Bao lâu nên giặt chăn mền, ga giường và rèm cửa một lần?</a>
+                </h3>
+                <p class="mt-2 text-sm leading-6 text-brand-ink/75">
+                  Lịch vệ sinh định kỳ giúp phòng ngủ luôn thoáng sạch và bảo vệ chất liệu chăn ga bền đẹp lâu dài.
+                </p>
+              </div>
+              <a href="/blog/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline">Đọc bài viết →</a>
+            </div>
+          </article>
+
+          <!-- Related Card 3 -->
+          <article class="flex flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft">
+              <img
+                src="https://images.pexels.com/photos/9669475/pexels-photo-9669475.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F7FC/003154?text=Giat+Rieng+Tung+Don';"
+                alt="Máy giặt lồng ngang phục vụ giặt riêng từng đơn"
+                class="h-full w-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-brand-ink/60">
+                  <span class="font-bold text-brand-cyan">Tiêu chuẩn An Laundry</span>
+                  <span>•</span>
+                  <span>3 phút đọc</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
+                  <a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="transition hover:text-brand-cyan">Vì sao giặt riêng từng đơn quan trọng với quần áo hằng ngày?</a>
+                </h3>
+                <p class="mt-2 text-sm leading-6 text-brand-ink/75">
+                  Tìm hiểu quy trình tiếp nhận, cân tại quầy và giặt riêng giúp bạn an tâm từ lúc gửi đến khi nhận đồ.
+                </p>
+              </div>
+              <a href="/blog/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline">Đọc bài viết →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
