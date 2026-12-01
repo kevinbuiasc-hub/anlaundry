@@ -814,17 +814,17 @@
         if (quantity > 0) {
           const amount = quantity * item.price;
           subtotal += amount;
-          lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">${item.label} (${quantity} ${item.unit})</span><strong class="shrink-0">${estimateMoney(amount)}</strong></div>`);
+          lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-brand-ink/80">${item.label} (${quantity} ${item.unit})</span><strong class="shrink-0">${estimateMoney(amount)}</strong></div>`);
         }
       });
       const express = document.getElementById('expressService')?.checked || false;
       const expressFee = express ? 20000 : 0;
-      if (express) lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">Gói giặt nhanh 2 tiếng</span><strong class="shrink-0">${estimateMoney(expressFee)}</strong></div>`);
+      if (express) lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-brand-ink/80">Gói giặt nhanh 2 tiếng</span><strong class="shrink-0">${estimateMoney(expressFee)}</strong></div>`);
       const estimateLines = document.getElementById('estimateLines');
       const totalOutput = document.getElementById('estimateTotal');
       const deliveryMessage = document.getElementById('deliveryMessage');
       if (estimateLines) estimateLines.innerHTML = lines.length ? lines.join('') : '<p class="py-6 text-sm text-brand-ink/60">Chọn dịch vụ để xem chi tiết chi phí.</p>';
-      if (totalOutput) totalOutput.textContent = estimateMoney(subtotal + expressFee + deliveryFee);
+      if (totalOutput) totalOutput.textContent = estimateMoney(subtotal + expressFee);
       if (deliveryMessage) deliveryMessage.textContent = 'Chi phí giao nhận (nếu có) sẽ được cửa hàng xác nhận khi đặt lịch.';
     }
     document.querySelectorAll('[data-qty-change]').forEach(button => button.addEventListener('click', () => {
