@@ -836,14 +836,12 @@
       const express = document.getElementById('expressService')?.checked || false;
       const expressFee = express ? 20000 : 0;
       if (express) lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">Gói giặt nhanh 4 giờ</span><strong class="shrink-0">${estimateMoney(expressFee)}</strong></div>`);
-      const deliveryFee = subtotal >= 100000 ? 0 : 15000;
-      lines.push(`<div class="flex items-center justify-between gap-3 py-5 text-sm"><span class="text-white/80">Phí giao nhận 2 chiều</span><strong class="shrink-0 ${deliveryFee===0?'text-brand-cyan':''}">${deliveryFee===0?'Miễn phí':estimateMoney(deliveryFee)}</strong></div>`);
       const estimateLines = document.getElementById('estimateLines');
       const totalOutput = document.getElementById('estimateTotal');
       const deliveryMessage = document.getElementById('deliveryMessage');
       if (estimateLines) estimateLines.innerHTML = lines.length ? lines.join('') : '<p class="py-6 text-sm text-white/65">Chọn dịch vụ để xem chi tiết chi phí.</p>';
       if (totalOutput) totalOutput.textContent = estimateMoney(subtotal + expressFee + deliveryFee);
-      if (deliveryMessage) deliveryMessage.innerHTML = subtotal >= 100000 ? 'Đơn hàng đã đủ điều kiện <strong class="text-white">Miễn phí giao nhận 2 chiều!</strong>' : `Chọn thêm <strong class="text-white">${estimateMoney(100000-subtotal)}</strong> tiền dịch vụ để được <strong class="text-white">Miễn phí giao nhận 2 chiều!</strong>`;
+      if (deliveryMessage) deliveryMessage.textContent = 'Chi phí giao nhận (nếu có) sẽ được cửa hàng xác nhận khi đặt lịch.';
     }
     document.querySelectorAll('[data-qty-change]').forEach(button => button.addEventListener('click', () => {
       const key = button.dataset.qtyChange;
