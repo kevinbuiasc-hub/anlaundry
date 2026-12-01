@@ -332,105 +332,67 @@
     </section>
 
     <!-- 4. RELATED POSTS SECTION -->
-    <section id="related-posts" class="border-t border-brand-gray bg-white py-14 sm:py-20">
+    
+    <!-- 4. RELATED POSTS CAROUSEL -->
+    <section id="related-posts" class="border-t border-brand-gray bg-white py-12 sm:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span class="mb-2 inline-block rounded-full bg-brand-cyanSoft px-3.5 py-1 text-xs font-bold text-brand-cyan">Đọc thêm</span>
-            <h2 class="font-display text-2xl font-bold text-brand-ink sm:text-3xl">Bài viết cùng chuyên mục</h2>
+        <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-display text-2xl font-normal text-brand-ink sm:text-3xl">Bài viết cùng chuyên mục</h2>
+          <div class="flex items-center gap-3">
+            <a href="/blog/" class="text-sm font-semibold text-brand-cyan transition hover:underline">Xem tất cả bài viết <span aria-hidden="true">→</span></a>
+            <div class="ml-1 flex items-center gap-2">
+              <button type="button" data-related-direction="prev" aria-label="Xem bài viết trước" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D5EDF4] bg-white text-brand-navy transition hover:border-brand-cyan hover:bg-brand-cyanSoft"><span aria-hidden="true" class="text-xl leading-none">←</span></button>
+              <button type="button" data-related-direction="next" aria-label="Xem bài viết tiếp theo" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D5EDF4] bg-white text-brand-navy transition hover:border-brand-cyan hover:bg-brand-cyanSoft"><span aria-hidden="true" class="text-xl leading-none">→</span></button>
+            </div>
           </div>
-          <a href="/blog/" class="text-sm font-semibold text-brand-cyan hover:underline">Xem tất cả bài viết →</a>
         </div>
 
-        <div class="grid gap-6 md:grid-cols-3">
-          <!-- Related Card 1 -->
-          <article class="flex flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
-            <div class="aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft">
-              <img
-                src="https://images.pexels.com/photos/4959878/pexels-photo-4959878.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F7FC/003154?text=Phan+Loai+Quan+Ao';"
-                alt="Chuẩn bị giỏ quần áo trước khi mang đi giặt sấy"
-                class="h-full w-full object-cover object-center"
-                loading="lazy"
-              />
-            </div>
+        <div class="mx-auto flex max-w-[980px] snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" data-related-track role="region" aria-label="Danh sách bài viết cùng chuyên mục" tabindex="0" style="scrollbar-width:none;-ms-overflow-style:none;">
+          <article class="flex w-[min(84vw,560px)] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
+            <a href="/blog/kiem-tra-tui-quan-ao-truoc-khi-giat/" class="block aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft" aria-label="Đọc bài Vì sao cần kiểm tra túi quần áo trước khi giặt?">
+              <img src="/assets/kiem-tra-tui-quan-ao-truoc-khi-giat.png?v=20261125" alt="Kiểm tra túi quần áo trước khi giặt" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" />
+            </a>
             <div class="flex flex-1 flex-col justify-between p-6">
               <div>
-                <div class="flex items-center gap-2 text-xs text-brand-ink/60">
-                  <span class="font-bold text-brand-cyan">Hướng dẫn</span>
-                  <span>•</span>
-                  <span>3 phút đọc</span>
-                </div>
-                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
-                  <a href="/blog/tai-sao-phai-phan-loai-do-truoc-khi-giat/" class="transition hover:text-brand-cyan">Cần lưu ý gì trước khi mang quần áo ra tiệm giặt sấy?</a>
-                </h3>
-                <p class="mt-2 text-sm leading-6 text-brand-ink/75">
-                  Kiểm tra túi áo, ghi chú các vết bẩn đặc biệt và cách ước tính khối lượng đồ trước khi gửi tại quầy.
-                </p>
+                <div class="flex items-center gap-2 text-xs text-brand-ink/60"><span class="font-semibold text-brand-cyan">Hướng dẫn</span><span aria-hidden="true">•</span><span>3 phút đọc</span></div>
+                <h3 class="mt-2 font-display text-lg font-normal leading-snug text-brand-ink sm:text-xl"><a href="/blog/kiem-tra-tui-quan-ao-truoc-khi-giat/" class="transition hover:text-brand-cyan">Vì sao cần kiểm tra túi quần áo trước khi giặt?</a></h3>
+                <p class="mt-2 text-sm leading-6 text-brand-ink/75">Tìm hiểu những rủi ro khi bỏ quên đồ trong túi quần áo và cách kiểm tra nhanh trước mỗi lần giặt.</p>
               </div>
-              <a href="/blog/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline">Đọc bài viết →</a>
+              <a href="/blog/kiem-tra-tui-quan-ao-truoc-khi-giat/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cyan hover:underline">Đọc bài viết <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
-          <!-- Related Card 2 -->
-          <article class="flex flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
-            <div class="aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft">
-              <img
-                src="https://images.pexels.com/photos/7772177/pexels-photo-7772177.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F7FC/003154?text=Cham+Soc+Chan+Men';"
-                alt="Nhân viên kiểm tra chất liệu vải trước khi giặt"
-                class="h-full w-full object-cover object-center"
-                loading="lazy"
-              />
-            </div>
+          <article class="flex w-[min(84vw,560px)] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
+            <a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="block aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft" aria-label="Đọc bài Một đơn giặt tại An Laundry trải qua những bước nào?">
+              <img src="/assets/quy-trinh-giat-say-an-laundry.png?v=20261125" alt="Quy trình giặt sấy tại An Laundry" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" />
+            </a>
             <div class="flex flex-1 flex-col justify-between p-6">
               <div>
-                <div class="flex items-center gap-2 text-xs text-brand-ink/60">
-                  <span class="font-bold text-brand-cyan">Chăm sóc đồ lớn</span>
-                  <span>•</span>
-                  <span>4 phút đọc</span>
-                </div>
-                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
-                  <a href="/blog/" class="transition hover:text-brand-cyan">Bao lâu nên giặt chăn mền, ga giường và rèm cửa một lần?</a>
-                </h3>
-                <p class="mt-2 text-sm leading-6 text-brand-ink/75">
-                  Lịch vệ sinh định kỳ giúp phòng ngủ luôn thoáng sạch và bảo vệ chất liệu chăn ga bền đẹp lâu dài.
-                </p>
+                <div class="flex items-center gap-2 text-xs text-brand-ink/60"><span class="font-semibold text-brand-cyan">Quy trình giặt sấy</span><span aria-hidden="true">•</span><span>3 phút đọc</span></div>
+                <h3 class="mt-2 font-display text-lg font-normal leading-snug text-brand-ink sm:text-xl"><a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="transition hover:text-brand-cyan">Một đơn giặt tại An Laundry trải qua những bước nào?</a></h3>
+                <p class="mt-2 text-sm leading-6 text-brand-ink/75">Từ lúc gửi đồ đến khi nhận lại quần áo: cùng tìm hiểu 4 bước trong quy trình giặt sấy tại An Laundry.</p>
               </div>
-              <a href="/blog/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline">Đọc bài viết →</a>
-            </div>
-          </article>
-
-          <!-- Related Card 3 -->
-          <article class="flex flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan">
-            <div class="aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft">
-              <img
-                src="https://images.pexels.com/photos/9669475/pexels-photo-9669475.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F7FC/003154?text=Giat+Rieng+Tung+Don';"
-                alt="Máy giặt lồng ngang phục vụ giặt riêng từng đơn"
-                class="h-full w-full object-cover object-center"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-6">
-              <div>
-                <div class="flex items-center gap-2 text-xs text-brand-ink/60">
-                  <span class="font-bold text-brand-cyan">Tiêu chuẩn An Laundry</span>
-                  <span>•</span>
-                  <span>3 phút đọc</span>
-                </div>
-                <h3 class="mt-2 font-display text-lg font-bold leading-snug text-brand-ink">
-                  <a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="transition hover:text-brand-cyan">Vì sao giặt riêng từng đơn quan trọng với quần áo hằng ngày?</a>
-                </h3>
-                <p class="mt-2 text-sm leading-6 text-brand-ink/75">
-                  Tìm hiểu quy trình tiếp nhận, cân tại quầy và giặt riêng giúp bạn an tâm từ lúc gửi đến khi nhận đồ.
-                </p>
-              </div>
-              <a href="/blog/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline">Đọc bài viết →</a>
+              <a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cyan hover:underline">Đọc bài viết <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
       </div>
+      <style>#related-posts [data-related-track]::-webkit-scrollbar{display:none}</style>
+      <script>
+        (() => {
+          const section = document.getElementById("related-posts");
+          if (!section) return;
+          const track = section.querySelector("[data-related-track]");
+          if (!track) return;
+          section.querySelectorAll("[data-related-direction]").forEach((button) => {
+            button.addEventListener("click", () => {
+              const card = track.querySelector("article");
+              const step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+              track.scrollBy({ left: (button.dataset.relatedDirection === "next" ? 1 : -1) * step, behavior: "smooth" });
+            });
+          });
+        })();
+      </script>
     </section>
   </main>
 
