@@ -128,12 +128,6 @@
     h1, h2, h3, .font-brand {
       font-family:'Poppins',sans-serif;
     }
-    /* Give display headings a clearer semi-bold optical weight while preserving Comfortaa. */
-    h1, h2, h3 {
-      font-weight: 400 !important;
-      -webkit-text-stroke: 0;
-      text-rendering: optimizeLegibility;
-    }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-7px); }
@@ -215,8 +209,6 @@
     @media (prefers-reduced-motion: reduce) {
       .site-card-hover { transition: none; }
     }
-  /* An Laundry typography: Poppins for all heading levels. */
-    h1,h2,h3,h4,h5,h6{font-family:'Poppins',sans-serif!important;font-weight:600!important;-webkit-text-stroke:0}
   </style>
   <!-- Meta Pixel Code -->
   <script>
@@ -256,6 +248,7 @@
         <a href="/#process" class="whitespace-nowrap transition hover:text-brand-cyan">Quy trình</a>
         <a href="/#policies" class="whitespace-nowrap transition hover:text-brand-cyan">Chính sách</a>
         <a href="/#locations" class="whitespace-nowrap transition hover:text-brand-cyan">Chi nhánh</a>
+        <a href="/blog/" class="whitespace-nowrap transition hover:text-brand-cyan">Cẩm nang</a>
         <a href="/#contact" class="whitespace-nowrap transition hover:text-brand-cyan">Liên hệ</a>
       </nav>
 
@@ -280,6 +273,7 @@
         <a href="/#process" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Quy trình</a>
         <a href="/#policies" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Chính sách</a>
         <a href="/#locations" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Chi nhánh</a>
+        <a href="/blog/" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Cẩm nang giặt sấy</a>
         <a href="/#contact" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-bg">Liên hệ</a>
       </div>
     </nav>
@@ -423,9 +417,9 @@
             <div class="flex flex-col justify-between gap-3 flex-1 border-b border-[#E8F1F5] py-4 last:border-0 sm:flex-row sm:items-center sm:gap-5">
               <div class="min-w-0"><h3 class="font-display text-base font-semibold text-brand-navy">Giặt + sấy</h3><p class="mt-0.5 text-sm text-slate-500">15.000đ / kg</p></div>
               <div class="flex shrink-0 items-center gap-2.5">
-                <button type="button" data-qty-change="clothes" data-delta="-1" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E7F6FC] text-lg font-semibold text-brand-navy transition hover:bg-[#D3EDF7]" aria-label="Giảm Giặt + sấy">−</button>
+                <button type="button" data-qty-change="clothes" data-delta="-1" class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#E7F6FC] text-lg font-semibold text-brand-navy transition hover:bg-[#D3EDF7]" aria-label="Giảm Giặt + sấy">−</button>
                 <output id="qty-clothes" class="min-w-5 text-center font-display text-base font-semibold text-brand-navy" aria-live="polite">3</output>
-                <button type="button" data-qty-change="clothes" data-delta="1" class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-cyan text-lg font-semibold text-white transition hover:bg-brand-cyanHover" aria-label="Tăng Giặt + sấy">+</button>
+                <button type="button" data-qty-change="clothes" data-delta="1" class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-cyan text-lg font-semibold text-white transition hover:bg-brand-cyanHover" aria-label="Tăng Giặt + sấy">+</button>
               </div>
             </div>
             <div class="flex flex-col justify-between gap-3 flex-1 border-b border-[#E8F1F5] py-4 sm:flex-row sm:items-center sm:gap-5">
@@ -445,7 +439,7 @@
               </div>
             </div>
             <label class="-mx-4 mt-1 flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-[#E7F6FC] px-4 py-4 sm:-mx-6 sm:px-6">
-              <span><span class="block font-display text-sm font-semibold text-brand-navy">Gói giặt nhanh – nhận trong 2 tiếng</span><span class="mt-1 block text-sm text-slate-500">Ưu tiên xử lý nhanh trong 2 tiếng (+20.000đ)</span></span>
+              <span><span class="block font-display text-sm font-semibold text-brand-navy">Giá giặt nhanh lấy liền trong 2 tiếng</span><span class="mt-1 block text-sm text-slate-500">Ưu tiên xử lý nhanh trong 2 tiếng (+20.000đ)</span></span>
               <input id="expressService" type="checkbox" class="h-5 w-5 shrink-0 accent-[#0DADD2]" />
             </label>
           </div>
@@ -620,7 +614,7 @@
               <button type="button" data-home-branch-filter="hoa-hung" aria-pressed="false" class="home-branch-filter rounded-xl bg-[#EAF7FC] px-4 py-3 text-sm font-semibold text-brand-navy transition hover:bg-[#D9F0F8]">Hòa Hưng</button>
             </div>
           </div>
-          <div id="homeBranchList" class="max-h-[580px] space-y-3 overflow-y-auto pr-1" role="region" aria-label="Danh sách chi nhánh An Laundry" tabindex="0">
+          <div id="homeBranchList" class="space-y-3" role="region" aria-label="Danh sách chi nhánh An Laundry">
             <article data-home-branch-card data-area="hiep-binh" data-search="an laundry hiệp bình 18a đường số 16 khu phố 4 thành phố hồ chí minh thủ đức" class="flex flex-col justify-between gap-5 rounded-2xl border border-[#E8F1F5] p-5 transition hover:border-brand-cyan/40 hover:shadow-soft sm:p-6 xl:flex-row xl:items-center">
               <div class="min-w-0"><div class="mb-2 flex flex-wrap items-center gap-3"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-bold text-brand-navy">CN 01</span><h3 class="font-display text-lg font-bold text-brand-navy sm:text-xl">An Laundry – Hiệp Bình</h3><span class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7FC] px-3 py-1 text-xs font-semibold text-brand-cyan"><span class="h-2 w-2 rounded-full bg-brand-cyan"></span>07:00 – 21:00</span></div>
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 sm:text-base"><span class="inline-flex items-center gap-2"><svg class="h-5 w-5 shrink-0 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>18A Đường số 16, Khu phố 4, Hiệp Bình, TP. Hồ Chí Minh</span><a href="tel:0839649049" class="inline-flex items-center gap-2 font-semibold text-brand-navy hover:text-brand-cyan">☎ 0839 649 049</a></div>
@@ -723,13 +717,14 @@
         <div>
           <h3 class="font-display text-base font-bold text-brand-cyan">Điều hướng</h3>
           <div class="mt-4 grid gap-2 text-sm text-white/75">
+            <a href="#top" class="transition hover:text-brand-cyan">Trang chủ</a>
+            <a href="#about" class="transition hover:text-brand-cyan">Giới thiệu</a>
             <a href="#pricing" class="transition hover:text-brand-cyan">Dịch vụ</a>
-            <a href="#pricing" class="transition hover:text-brand-cyan">Bảng giá</a>
             <a href="#process" class="transition hover:text-brand-cyan">Quy trình</a>
             <a href="#policies" class="transition hover:text-brand-cyan">Chính sách</a>
             <a href="#locations" class="transition hover:text-brand-cyan">Chi nhánh</a>
-<a href="#about" class="transition hover:text-brand-cyan">Giới thiệu</a>
             <a href="/blog/" class="transition hover:text-brand-cyan">Cẩm nang giặt sấy</a>
+            <a href="#contact" class="transition hover:text-brand-cyan">Liên hệ</a>
           </div>
         </div>
 
