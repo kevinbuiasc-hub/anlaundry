@@ -39,3 +39,34 @@ button{max-width:100%;white-space:normal}
  #mobileMenu a{font-size:15px;min-height:44px;display:flex;align-items:center}
 }
 @media(max-width:374px){main h1{font-size:27px!important}main h2{font-size:21px!important}}
+
+/* Responsive safeguards: prevent clipped Vietnamese text and oversized controls. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 5.5rem; }
+body { min-width: 320px; overflow-x: clip; }
+img, video, iframe, svg { max-width: 100%; }
+main, header, footer, section, article, aside, nav, div { min-width: 0; }
+h1, h2, h3, h4, h5, h6, p, li, a, button, label, span { overflow-wrap: break-word; word-break: normal; }
+button, [role="button"], a[class*="rounded"] { white-space: normal; }
+button, a { -webkit-tap-highlight-color: transparent; }
+main table { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+main pre { max-width: 100%; overflow-x: auto; }
+main .article-content img { height: auto; max-width: 100%; }
+main .article-content p, main .article-content li { color: #334155; }
+main .article-content a { color: #006D8D; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  main h1 { font-size: clamp(27px, 7vw, 32px) !important; line-height: 1.25 !important; }
+  main h2 { font-size: clamp(22px, 5.5vw, 26px) !important; line-height: 1.35 !important; }
+  main h3 { font-size: clamp(18px, 4.8vw, 21px) !important; line-height: 1.4 !important; }
+  main p, main li { overflow-wrap: anywhere; }
+  main .article-content p, main .article-content li { font-size: 15px !important; line-height: 1.75 !important; }
+  main .article-content table { font-size: 14px; }
+  main .article-content th, main .article-content td { padding: 10px 9px !important; }
+  main section { scroll-margin-top: 5.5rem; }
+  header > div:first-child { min-height: 76px; }
+}
+@media (max-width: 374px) {
+  main h1 { font-size: 27px !important; }
+  main h2 { font-size: 22px !important; }
+  main .article-content p, main .article-content li { font-size: 14px !important; }
+}
