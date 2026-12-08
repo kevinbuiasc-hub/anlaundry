@@ -40,7 +40,24 @@ function setAttr(tag, name, value) {
 
 for (const entry of htmlRoots) {
   for (const htmlFile of await collectHtml(entry)) {
-    const originalHtml = await fs.readFile(htmlFile, 'utf8');
+    let originalHtml = await fs.readFile(htmlFile, 'utf8');
+
+    // Warm up Google Fonts and preload the locally hosted Poppins face used by headings.
+    if (originalHtml.includes('fonts.googleapis.com') &&
+        !originalHtml.includes('rel="preconnect" href="https://fonts.googleapis.com"')) {
+      originalHtml = originalHtml.replace(
+        /(<link[^>]+href=["']https:\/\/fonts\.googleapis\.com[^>]*>)/i,
+        '<link rel="preconnect" href="https://fonts.googleapis.com" />\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n  $1'
+      );
+    }
+    if (originalHtml.includes('/assets/css/site-typography.css') &&
+        !originalHtml.includes('DesignerVN-Poppins-Regular.woff2')) {
+      originalHtml = originalHtml.replace(
+        /(<meta[^>]+name=["']viewport["'][^>]*>)/i,
+        '$1\n  <link rel="preload" href="/assets/fonts/DesignerVN-Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />'
+      );
+    }
+
     const originalTags = [...originalHtml.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
     const replacements = [];
     let firstContentImage = true;
