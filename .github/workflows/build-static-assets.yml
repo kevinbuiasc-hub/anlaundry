@@ -1,6 +1,7 @@
 name: Build static performance assets
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
@@ -17,6 +18,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-static-assets-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-audit:
