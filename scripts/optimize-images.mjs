@@ -23,7 +23,7 @@ async function collectHtml(entry) {
 }
 
 function getLocalImage(src, htmlFile) {
-  if (!src || src.startsWith('data:') || src.startsWith('blob:')) return null;
+  if (!src || /^(?:data:|blob:)/i.test(src)) return null;
   let url;
   try { url = new URL(src.replaceAll('&amp;', '&'), siteOrigin); } catch { return null; }
   if (url.origin !== siteOrigin) return null;
@@ -31,38 +31,32 @@ function getLocalImage(src, htmlFile) {
   const absolute = decoded.startsWith('/')
     ? path.join(root, decoded.slice(1))
     : path.resolve(path.dirname(htmlFile), decoded);
-  return { absolute, pathname: url.pathname };
+  return { absolute };
 }
 
-function replaceAttr(tag, name, value) {
+function setAttr(tag, name, value) {
   const pattern = new RegExp('\\\\s' + name + '=(["\\\\x27])[^"\\\\x27]*\\\\1', 'i');
   if (pattern.test(tag)) return tag.replace(pattern, ` ${name}="${value}"`);
-  return tag.replace(/\\s*\\/>$/, ` ${name}="${value}" />`).replace(/>$/, ` ${name}="${value}">`);
-}
-
-function setDimension(tag, name, value) {
-  const pattern = new RegExp('\\\\s' + name + '=(["\\\\x27])[^"\\\\x27]*\\\\1', 'i');
-  if (pattern.test(tag)) return tag.replace(pattern, ` ${name}="${value}"`);
-  return replaceAttr(tag, name, value);
+  const closing = tag.endsWith('/>') ? ' />' : '>';
+  return tag.replace(/\\s*\\/?>(\s*)$/, ` ${name}="${value}"${closing}`);
 }
 
 for (const entry of htmlRoots) {
-  const htmlFiles = await collectHtml(entry);
-  for (const htmlFile of htmlFiles) {
-    let html = await fs.readFile(htmlFile, 'utf8');
-    const tags = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+  for (const htmlFile of await collectHtml(entry)) {
+    const originalHtml = await fs.readFile(htmlFile, 'utf8');
+    const originalTags = [...originalHtml.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+    const replacements = [];
     let firstContentImage = true;
 
-    for (let tag of tags) {
+    for (const originalTag of originalTags) {
+      let tag = originalTag;
       const srcMatch = tag.match(/\\bsrc=(["\\x27])([^"\\x27]+)\\1/i);
-      if (!srcMatch) continue;
+      if (!srcMatch) { replacements.push([originalTag, tag]); continue; }
       const originalSrc = srcMatch[2];
       const isTrackingPixel = /facebook\\.com\\/tr\\?/i.test(originalSrc);
       const isLogo = /logo/i.test(originalSrc);
+      if (isTrackingPixel) { replacements.push([originalTag, tag]); continue; }
 
-      if (isTrackingPixel) continue;
-
-      let imageMeta = null;
       const local = getLocalImage(originalSrc, htmlFile);
       if (local && rasterExtensions.has(path.extname(local.absolute).toLowerCase())) {
         try {
@@ -76,7 +70,12 @@ for (const entry of htmlRoots) {
               .toFile(outputFile);
             stats.converted++;
           }
-          imageMeta = await sharp(outputFile).metadata();
+          const metadata = await sharp(outputFile).metadata();
+          if (metadata.width && metadata.height) {
+            tag = setAttr(tag, 'width', metadata.width);
+            tag = setAttr(tag, 'height', metadata.height);
+            stats.dimensioned++;
+          }
           const nextSrc = originalSrc.replace(/\\.(?:jpe?g|png)(?=([?#]|$))/i, '.webp');
           tag = tag.replace(srcMatch[0], `src="${nextSrc}"`);
         } catch (error) {
@@ -85,36 +84,30 @@ for (const entry of htmlRoots) {
         }
       }
 
-      if (imageMeta?.width && imageMeta?.height) {
-        tag = setDimension(tag, 'width', imageMeta.width);
-        tag = setDimension(tag, 'height', imageMeta.height);
-        stats.dimensioned++;
-      }
-
       if (isLogo) {
         tag = tag.replace(/\\sfetchpriority=(["\\x27])high\\1/i, '');
       } else if (firstContentImage) {
-        tag = replaceAttr(tag, 'loading', 'eager');
-        tag = replaceAttr(tag, 'fetchpriority', 'high');
+        tag = setAttr(tag, 'loading', 'eager');
+        tag = setAttr(tag, 'fetchpriority', 'high');
         firstContentImage = false;
       } else {
-        if (!/\\bloading=/i.test(tag)) tag = replaceAttr(tag, 'loading', 'lazy');
+        if (!/\\bloading=/i.test(tag)) tag = setAttr(tag, 'loading', 'lazy');
         tag = tag.replace(/\\sfetchpriority=(["\\x27])high\\1/i, '');
       }
-
-      if (!/\\bdecoding=/i.test(tag)) tag = replaceAttr(tag, 'decoding', 'async');
-      html = html.replace(tags[tags.indexOf(tags.find(t => t === tags[tags.indexOf(tag)]))] || '', tag);
+      if (!/\\bdecoding=/i.test(tag)) tag = setAttr(tag, 'decoding', 'async');
+      replacements.push([originalTag, tag]);
     }
 
-    // Apply source updates deterministically by replacing original image tags in DOM order.
+    let html = originalHtml;
     let cursor = 0;
-    for (const originalTag of tags) {
-      const position = html.indexOf(originalTag, cursor);
-      if (position < 0) continue;
-      cursor = position + originalTag.length;
+    for (const [oldTag, newTag] of replacements) {
+      const position = html.indexOf(oldTag, cursor);
+      if (position === -1) continue;
+      html = html.slice(0, position) + newTag + html.slice(position + oldTag.length);
+      cursor = position + newTag.length;
     }
+    if (html !== originalHtml) await fs.writeFile(htmlFile, html);
     stats.pages++;
-    await fs.writeFile(htmlFile, html);
   }
 }
 
