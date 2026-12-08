@@ -6,7 +6,7 @@ const root = process.cwd();
 const siteOrigin = 'https://www.anlaundry.com';
 const htmlRoots = ['index.html', 'blog', 'gioi-thieu'];
 const rasterExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp']);
-const stats = { pages: 0, converted: 0, dimensioned: 0, skipped: 0 };
+const stats = { pages: 0, converted: 0, dimensioned: 0, skipped: 0, heroLcpVariant: false };
 
 async function collectHtml(entry) {
   const full = path.join(root, entry);
@@ -36,6 +36,19 @@ function setAttr(tag, name, value) {
   if (pattern.test(tag)) return tag.replace(pattern, ' ' + name + '="' + value + '"');
   if (tag.endsWith('/>')) return tag.slice(0, -2).trimEnd() + ' ' + name + '="' + value + '" />';
   return tag.slice(0, -1).trimEnd() + ' ' + name + '="' + value + '">';
+}
+
+const heroSource = path.join(root, 'assets/images/he-thong-giat-say.jpg');
+const heroLcpOutput = path.join(root, 'assets/images/he-thong-giat-say-lcp.webp');
+try {
+  await sharp(heroSource)
+    .rotate()
+    .resize({ width: 960, height: 960, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 76, effort: 5 })
+    .toFile(heroLcpOutput);
+  stats.heroLcpVariant = true;
+} catch (error) {
+  console.warn('Hero LCP image variant could not be generated: ' + error.message);
 }
 
 for (const entry of htmlRoots) {
