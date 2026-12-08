@@ -63,6 +63,9 @@ jobs:
       - name: Run desktop Lighthouse CI
         run: npx lhci autorun --config=.lighthouserc.desktop.json
 
+      - name: Summarize Core Web Vitals and LCP diagnostics
+        run: node scripts/summarize-lighthouse.mjs
+
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
