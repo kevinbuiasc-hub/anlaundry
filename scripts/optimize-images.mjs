@@ -22,46 +22,43 @@ async function collectHtml(entry) {
   return found;
 }
 
-function getLocalImage(src, htmlFile) {
+function getLocalImage(src) {
   if (!src || /^(?:data:|blob:)/i.test(src)) return null;
   let url;
   try { url = new URL(src.replaceAll('&amp;', '&'), siteOrigin); } catch { return null; }
   if (url.origin !== siteOrigin) return null;
   const decoded = decodeURIComponent(url.pathname);
-  const absolute = decoded.startsWith('/')
-    ? path.join(root, decoded.slice(1))
-    : path.resolve(path.dirname(htmlFile), decoded);
-  return { absolute };
+  return { absolute: path.join(root, decoded.replace(/^\/+/, '')) };
 }
 
 function setAttr(tag, name, value) {
-  const pattern = new RegExp('\\\\s' + name + '=(["\\\\x27])[^"\\\\x27]*\\\\1', 'i');
-  if (pattern.test(tag)) return tag.replace(pattern, ` ${name}="${value}"`);
-  const closing = tag.endsWith('/>') ? ' />' : '>';
-  return tag.replace(/\\s*\\/?>(\s*)$/, ` ${name}="${value}"${closing}`);
+  const pattern = new RegExp('\\s' + name + '=(["\'])[^"\']*\\1', 'i');
+  if (pattern.test(tag)) return tag.replace(pattern, ' ' + name + '="' + value + '"');
+  if (tag.endsWith('/>')) return tag.slice(0, -2).trimEnd() + ' ' + name + '="' + value + '" />';
+  return tag.slice(0, -1).trimEnd() + ' ' + name + '="' + value + '">';
 }
 
 for (const entry of htmlRoots) {
   for (const htmlFile of await collectHtml(entry)) {
     const originalHtml = await fs.readFile(htmlFile, 'utf8');
-    const originalTags = [...originalHtml.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+    const originalTags = [...originalHtml.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
     const replacements = [];
     let firstContentImage = true;
 
     for (const originalTag of originalTags) {
       let tag = originalTag;
-      const srcMatch = tag.match(/\\bsrc=(["\\x27])([^"\\x27]+)\\1/i);
+      const srcMatch = tag.match(/\bsrc=(["'])([^"']+)\1/i);
       if (!srcMatch) { replacements.push([originalTag, tag]); continue; }
       const originalSrc = srcMatch[2];
-      const isTrackingPixel = /facebook\\.com\\/tr\\?/i.test(originalSrc);
+      const isTrackingPixel = /facebook\.com\/tr\?/i.test(originalSrc);
       const isLogo = /logo/i.test(originalSrc);
       if (isTrackingPixel) { replacements.push([originalTag, tag]); continue; }
 
-      const local = getLocalImage(originalSrc, htmlFile);
+      const local = getLocalImage(originalSrc);
       if (local && rasterExtensions.has(path.extname(local.absolute).toLowerCase())) {
         try {
           await fs.access(local.absolute);
-          const outputFile = local.absolute.replace(/\\.(?:jpe?g|png)$/i, '.webp');
+          const outputFile = local.absolute.replace(/\.(?:jpe?g|png)$/i, '.webp');
           if (outputFile !== local.absolute) {
             await sharp(local.absolute)
               .rotate()
@@ -76,25 +73,25 @@ for (const entry of htmlRoots) {
             tag = setAttr(tag, 'height', metadata.height);
             stats.dimensioned++;
           }
-          const nextSrc = originalSrc.replace(/\\.(?:jpe?g|png)(?=([?#]|$))/i, '.webp');
-          tag = tag.replace(srcMatch[0], `src="${nextSrc}"`);
+          const nextSrc = originalSrc.replace(/\.(?:jpe?g|png)(?=([?#]|$))/i, '.webp');
+          tag = tag.replace(srcMatch[0], 'src="' + nextSrc + '"');
         } catch (error) {
           stats.skipped++;
-          console.warn(`Image optimization skipped: ${path.relative(root, local.absolute)} — ${error.message}`);
+          console.warn('Image optimization skipped: ' + local.absolute + ' — ' + error.message);
         }
       }
 
       if (isLogo) {
-        tag = tag.replace(/\\sfetchpriority=(["\\x27])high\\1/i, '');
+        tag = tag.replace(/\sfetchpriority=(["'])high\1/i, '');
       } else if (firstContentImage) {
         tag = setAttr(tag, 'loading', 'eager');
         tag = setAttr(tag, 'fetchpriority', 'high');
         firstContentImage = false;
       } else {
-        if (!/\\bloading=/i.test(tag)) tag = setAttr(tag, 'loading', 'lazy');
-        tag = tag.replace(/\\sfetchpriority=(["\\x27])high\\1/i, '');
+        if (!/\bloading=/i.test(tag)) tag = setAttr(tag, 'loading', 'lazy');
+        tag = tag.replace(/\sfetchpriority=(["'])high\1/i, '');
       }
-      if (!/\\bdecoding=/i.test(tag)) tag = setAttr(tag, 'decoding', 'async');
+      if (!/\bdecoding=/i.test(tag)) tag = setAttr(tag, 'decoding', 'async');
       replacements.push([originalTag, tag]);
     }
 
