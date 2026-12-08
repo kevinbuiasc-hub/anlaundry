@@ -57,6 +57,8 @@ if (!reports.length) {
       CLS: metric(audits, 'cumulative-layout-shift'),
       TBT: metric(audits, 'total-blocking-time'),
       speedIndex: metric(audits, 'speed-index'),
+      LCPElementDetails: audits['largest-contentful-paint-element']?.details?.items?.[0] || null,
+      LCPDiscoveryDetails: audits['lcp-discovery-insight']?.details?.items?.[0] || null,
       LCPElement: lcpNode ? {
         label: lcpNode.nodeLabel || null,
         selector: lcpNode.selector || null,
