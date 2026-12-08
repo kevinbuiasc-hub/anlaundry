@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const root = process.cwd();
 const siteOrigin = 'https://www.anlaundry.com';
 const htmlRoots = ['index.html', 'blog', 'gioi-thieu'];
-const rasterExtensions = new Set(['.jpg', '.jpeg', '.png']);
+const rasterExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const stats = { pages: 0, converted: 0, dimensioned: 0, skipped: 0 };
 
 async function collectHtml(entry) {
