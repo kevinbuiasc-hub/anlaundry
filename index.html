@@ -11,6 +11,10 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="/assets/fonts/DesignerVN-Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="/assets/images/he-thong-giat-say-lcp.webp?v=20261208" fetchpriority="high" />
   <link rel="icon" type="image/png" href="/assets/faviconweb.png?v=20261129" />
   <link rel="shortcut icon" type="image/png" href="/assets/faviconweb.png?v=20261129" />
   <link rel="apple-touch-icon" href="/assets/faviconweb.png?v=20261129" />
@@ -37,36 +41,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind Play CDN: suitable for preview; compile CSS before production deployment. -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              cyan: '#0DADD2',
-              cyanHover: '#0B93B3',
-              cyanSoft: '#E7F7FC',
-              navy: '#033954',
-              navyLight: '#084673',
-              ink: '#383838',
-              gray: '#E9E9EC',
-              bg: '#F7F9FC'
-            }
-          },
-          fontFamily: {
-            display:['Poppins','sans-serif'],
-            sans: ['Inter', 'sans-serif']
-          },
-          boxShadow: {
-            soft: '0 10px 30px -5px rgba(0, 49, 84, 0.06)',
-            'cyan-glow': '0 12px 28px -6px rgba(0, 169, 210, 0.35)',
-            'navy-card': '0 20px 45px -12px rgba(0, 49, 84, 0.28)'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261208" />
+  
 
   <!-- LocalBusiness structured data: each branch is represented separately. -->
   <script type="application/ld+json">
@@ -237,7 +213,7 @@
   <header class="sticky top-0 z-40 border-b border-brand-gray/80 bg-white/95 backdrop-blur-md transition-all">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
       <a href="#top" class="group flex items-center" aria-label="Trang chủ An Laundry">
-        <img src="/assets/Logo%20An%20Laundry.svg?v=20261129" alt="An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày" class="h-16 w-auto max-w-[280px] object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[72px] sm:max-w-[280px]" fetchpriority="high" />
+        <img src="/assets/Logo%20An%20Laundry.svg?v=20261129" alt="An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày" class="h-16 w-auto max-w-[280px] object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[72px] sm:max-w-[280px]" decoding="async" />
       </a>
 
       <nav class="hidden items-center gap-3 text-xs font-semibold text-brand-ink xl:flex" aria-label="Điều hướng chính">
@@ -278,6 +254,7 @@
     </nav>
   </header>
 
+  <!-- Homepage LCP image and font resources are prioritized in the document head. -->
   <main id="top">
     <!-- 2. HERO -->
     <section class="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-12">
@@ -344,12 +321,11 @@
               <div class="relative z-10 mt-6 rounded-3xl bg-white p-3 shadow-lg sm:p-4">
                 <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-cyanSoft">
                   <img
-                    src="/assets/images/he-thong-giat-say.jpg?v=20261201"
+                    src="/assets/images/he-thong-giat-say-lcp.webp?v=20261208"
                     loading="eager"
                     fetchpriority="high"
                     alt="Hệ thống máy giặt và máy sấy tại cửa hàng An Laundry"
-                    class="h-full w-full object-cover object-center animate-gif-motion"
-                  />
+                    class="h-full w-full object-cover object-center animate-gif-motion" width="960" height="960" decoding="async" />
                 </div>
               </div>
             </div>
@@ -473,7 +449,7 @@
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white text-[#383838] shadow-soft site-card-hover">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-cyanSoft">
-                <img src="https://images.pexels.com/photos/4959878/pexels-photo-4959878.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Khách mang giỏ quần áo đến cửa hàng giặt sấy" class="h-full w-full object-cover object-center" loading="lazy" />
+                <img src="https://images.pexels.com/photos/4959878/pexels-photo-4959878.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Khách mang giỏ quần áo đến cửa hàng giặt sấy" class="h-full w-full object-cover object-center" loading="lazy" decoding="async" />
                 <span class="absolute left-3 top-3 rounded-full bg-brand-cyan px-3 py-1 font-display text-xs font-bold text-white shadow">Bước 01</span>
               </div>
               <div class="flex flex-1 flex-col p-5">
@@ -484,7 +460,7 @@
 
             <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white text-[#383838] shadow-soft site-card-hover">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-cyanSoft">
-                <img src="./canva-preview/assets/step-02-check-quote.webp" alt="Nhân viên tư vấn và tiếp nhận quần áo tại quầy An Laundry" class="h-full w-full object-cover object-center" loading="lazy" />
+                <img src="./canva-preview/assets/step-02-check-quote.webp" alt="Nhân viên tư vấn và tiếp nhận quần áo tại quầy An Laundry" class="h-full w-full object-cover object-center" loading="lazy" width="1000" height="750" decoding="async" />
                 <span class="absolute left-3 top-3 rounded-full bg-brand-cyan px-3 py-1 font-display text-xs font-bold text-white shadow">Bước 02</span>
               </div>
               <div class="flex flex-1 flex-col p-5">
@@ -495,7 +471,7 @@
 
             <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white text-[#383838] shadow-soft site-card-hover">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-cyanSoft">
-                <img src="/assets/giat-rieng-tung-don.png?v=20261125" alt="Quần áo được giặt riêng từng đơn tại An Laundry" class="h-full w-full object-cover object-center" loading="lazy" />
+                <img src="/assets/giat-rieng-tung-don.webp?v=20261125" alt="Quần áo được giặt riêng từng đơn tại An Laundry" class="h-full w-full object-cover object-center" loading="lazy" width="1463" height="1075" decoding="async" />
                 <span class="absolute left-3 top-3 rounded-full bg-brand-cyan px-3 py-1 font-display text-xs font-bold text-white shadow">Bước 03</span>
               </div>
               <div class="flex flex-1 flex-col p-5">
@@ -506,7 +482,7 @@
 
             <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white text-[#383838] shadow-soft site-card-hover">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-cyanSoft">
-                <img src="./canva-preview/assets/process-step-04-receive.webp" alt="Quần áo sạch được xếp gọn để khách nhận tại cửa hàng" class="h-full w-full object-cover object-center" loading="lazy" />
+                <img src="./canva-preview/assets/process-step-04-receive.webp" alt="Quần áo sạch được xếp gọn để khách nhận tại cửa hàng" class="h-full w-full object-cover object-center" loading="lazy" width="800" height="600" decoding="async" />
                 <span class="absolute left-3 top-3 rounded-full bg-brand-cyan px-3 py-1 font-display text-xs font-bold text-white shadow">Bước 04</span>
               </div>
               <div class="flex flex-1 flex-col p-5">
@@ -712,7 +688,7 @@
       <div class="grid grid-cols-1 gap-10 border-b border-white/15 pb-10 md:grid-cols-4">
         <div class="space-y-4 md:col-span-2">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/Logo%20An%20Laundry%20Footer.svg?v=20261129" alt="An Laundry" class="h-24 w-auto max-w-[340px] object-contain sm:h-[72px] sm:max-w-[280px]" loading="lazy" />
+            <img src="/assets/Logo%20An%20Laundry%20Footer.svg?v=20261129" alt="An Laundry" class="h-24 w-auto max-w-[340px] object-contain sm:h-[72px] sm:max-w-[280px]" loading="lazy" decoding="async" />
           </div>
           <p class="font-display text-sm font-bold text-white">An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày.</p>
           <p class="max-w-sm text-sm leading-relaxed text-white/75">Dịch vụ giặt sấy tại cửa hàng. Quần áo được kiểm tra, cân tại quầy và giặt riêng từng đơn. Chi phí được xác nhận trước khi giặt.</p>

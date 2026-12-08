@@ -12,6 +12,7 @@
   <!-- End Google Tag Manager -->
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="/assets/fonts/DesignerVN-Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="theme-color" content="#0DADD2" />
   <title>5 mẹo giữ quần áo luôn thơm lâu | An Laundry</title>
   <meta name="description" content="Khám phá 5 mẹo giữ quần áo luôn thơm lâu: giặt đúng cách, dùng lượng nước giặt phù hợp, làm khô hoàn toàn và bảo quản quần áo đúng cách." />
@@ -29,36 +30,8 @@
   <link rel="icon" type="image/png" href="/assets/faviconweb.png?v=20261129" />
   <link rel="shortcut icon" type="image/png" href="/assets/faviconweb.png?v=20261129" />
   <!-- Tailwind CSS and shared An Laundry design tokens: required by the utility classes below. -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              cyan: '#0DADD2',
-              cyanHover: '#0B93B3',
-              cyanSoft: '#E7F7FC',
-              navy: '#033954',
-              navyLight: '#084673',
-              ink: '#383838',
-              gray: '#E9E9EC',
-              bg: '#F7F9FC'
-            }
-          },
-          fontFamily: {
-            display:['Poppins','sans-serif'],
-            sans: ['Inter', 'sans-serif']
-          },
-          boxShadow: {
-            soft: '0 10px 30px -5px rgba(0, 49, 84, 0.06)',
-            'cyan-glow': '0 12px 28px -6px rgba(0, 169, 210, 0.35)',
-            'navy-card': '0 20px 45px -12px rgba(0, 49, 84, 0.28)'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261208" />
+  
   <link rel="stylesheet" href="/assets/css/site-typography.css?v=20261201-menu14" />
   <link rel="canonical" href="https://www.anlaundry.com/blog/5-meo-giu-quan-ao-luon-thom-lau/" />
   <meta property="og:url" content="https://www.anlaundry.com/blog/5-meo-giu-quan-ao-luon-thom-lau/" />
@@ -112,7 +85,7 @@
   <header class="sticky top-0 z-40 border-b border-brand-gray/80 bg-white/95 backdrop-blur-md transition-all">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
       <a href="/" class="group flex items-center" aria-label="Trang chủ An Laundry">
-        <img src="/assets/Logo%20An%20Laundry.svg?v=20261129" alt="An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày" class="h-16 w-auto max-w-[280px] object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[72px] sm:max-w-[280px]" fetchpriority="high" />
+        <img src="/assets/Logo%20An%20Laundry.svg?v=20261129" alt="An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày" class="h-16 w-auto max-w-[280px] object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-[72px] sm:max-w-[280px]" decoding="async" />
       </a>
 
       <nav class="hidden items-center gap-3 text-xs font-semibold text-brand-ink xl:flex" aria-label="Điều hướng chính">
@@ -212,11 +185,10 @@
         <figure class="mt-8 overflow-hidden rounded-3xl border border-brand-gray bg-brand-cyanSoft shadow-soft">
           <div class="aspect-[16/9] w-full overflow-hidden">
             <img
-              src="https://www.anlaundry.com/assets/images/Me%CC%A3o%20giu%CC%9B%CC%83%20%C4%91o%CC%82%CC%80%20tho%CC%9Bm%20la%CC%82u.png"
+              src="https://www.anlaundry.com/assets/images/Me%CC%A3o%20giu%CC%9B%CC%83%20%C4%91o%CC%82%CC%80%20tho%CC%9Bm%20la%CC%82u.webp"
               onerror="this.onerror=null;this.src='https://placehold.co/1200x675/E3F7FC/003154?text=An Laundry+Cam+Nang+Giat+Say';"
               alt="5 mẹo giữ quần áo luôn thơm lâu – An Laundry"
-              class="h-full w-full object-cover object-center"
-            />
+              class="h-full w-full object-cover object-center" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" />
           </div>
         </figure>
       </div>
@@ -376,7 +348,7 @@
         <div class="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" data-related-track role="region" aria-label="Danh sách bài viết cùng chuyên mục" tabindex="0" style="scrollbar-width:none;-ms-overflow-style:none;">
           <article class="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
             <a href="/blog/kiem-tra-tui-quan-ao-truoc-khi-giat/" class="block aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft" aria-label="Đọc bài Vì sao cần kiểm tra túi quần áo trước khi giặt?">
-              <img src="/assets/kiem-tra-tui-quan-ao-truoc-khi-giat.png?v=20261125" alt="Kiểm tra túi quần áo trước khi giặt" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" />
+              <img src="/assets/kiem-tra-tui-quan-ao-truoc-khi-giat.webp?v=20261125" alt="Kiểm tra túi quần áo trước khi giặt" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" width="1672" height="941" decoding="async" />
             </a>
             <div class="flex flex-1 flex-col justify-between p-5">
               <div>
@@ -390,7 +362,7 @@
 
           <article class="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
             <a href="/blog/mot-don-giat-tai-an-laundry-trai-qua-nhung-buoc-nao/" class="block aspect-[16/10] w-full overflow-hidden bg-brand-cyanSoft" aria-label="Đọc bài Một đơn giặt tại An Laundry trải qua những bước nào?">
-              <img src="/assets/quy-trinh-giat-say-an-laundry.png?v=20261125" alt="Quy trình giặt sấy tại An Laundry" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" />
+              <img src="/assets/quy-trinh-giat-say-an-laundry.webp?v=20261125" alt="Quy trình giặt sấy tại An Laundry" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" width="1672" height="941" decoding="async" />
             </a>
             <div class="flex flex-1 flex-col justify-between p-5">
               <div>
@@ -404,7 +376,7 @@
 
           <article class="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
             <a href="/blog/bao-lau-nen-giat-chan-men-ga-giuong-rem-cua/" class="block aspect-[16/10] w-full overflow-hidden rounded-t-3xl bg-brand-cyanSoft" aria-label="Đọc bài Bao lâu nên giặt chăn mền, ga giường và rèm cửa một lần?">
-              <img src="/assets/images/baolaugiatchanmen.jpg" alt="Chăn mền và ga giường cần được vệ sinh định kỳ" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" />
+              <img src="/assets/images/baolaugiatchanmen.webp" alt="Chăn mền và ga giường cần được vệ sinh định kỳ" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" width="1672" height="941" decoding="async" />
             </a>
             <div class="flex flex-1 flex-col justify-between p-5">
               <div>
@@ -418,7 +390,7 @@
 
           <article class="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-brand-gray bg-brand-bg shadow-soft transition hover:border-brand-cyan sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
             <a href="/blog/giat-say-tiet-kiem-bao-nhieu-thoi-gian-moi-tuan/" class="block aspect-[16/10] w-full overflow-hidden rounded-t-3xl bg-brand-cyanSoft" aria-label="Đọc bài Giặt sấy giúp bạn tiết kiệm bao nhiêu thời gian?">
-              <img src="/assets/tiet-kiem-thoi-gian-giat-say.png?v=20261125-2" alt="Giặt sấy giúp tiết kiệm thời gian chăm sóc quần áo" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" />
+              <img src="/assets/tiet-kiem-thoi-gian-giat-say.webp?v=20261125-2" alt="Giặt sấy giúp tiết kiệm thời gian chăm sóc quần áo" class="h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]" loading="lazy" width="1672" height="941" decoding="async" />
             </a>
             <div class="flex flex-1 flex-col justify-between p-5">
               <div>
@@ -502,7 +474,7 @@
       <div class="grid grid-cols-1 gap-10 border-b border-white/15 pb-10 md:grid-cols-4">
         <div class="space-y-4 md:col-span-2">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/Logo%20An%20Laundry%20Footer.svg?v=20261129" alt="An Laundry" class="h-24 w-auto max-w-[340px] object-contain sm:h-[72px] sm:max-w-[280px]" loading="lazy" />
+            <img src="/assets/Logo%20An%20Laundry%20Footer.svg?v=20261129" alt="An Laundry" class="h-24 w-auto max-w-[340px] object-contain sm:h-[72px] sm:max-w-[280px]" loading="lazy" decoding="async" />
           </div>
           <p class="font-display text-sm font-bold text-white">An Laundry – Giặt sạch, thơm lâu, an tâm mỗi ngày.</p>
           <p class="max-w-sm text-sm leading-relaxed text-white/75">Dịch vụ giặt sấy tại cửa hàng. Quần áo được kiểm tra, cân tại quầy và giặt riêng từng đơn. Chi phí được xác nhận trước khi giặt.</p>
