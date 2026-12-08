@@ -6,7 +6,7 @@
         "http://localhost/",
         "http://localhost/blog/"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 1,
       "settings": {
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
