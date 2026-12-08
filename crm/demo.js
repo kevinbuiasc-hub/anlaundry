@@ -9,7 +9,7 @@ function seed() {
   return {
     activeBranch: "ALL",
     branches: [
-      { id:"CN01", code:"CN01", name:"AnLaundry - Hiệp Bình", address:"Hiệp Bình, TP. Thủ Đức", active:true },
+      { id:"CN01", code:"CN01", name:"AnLaundry - Hiệp Bình", address:"18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh", active:true },
       { id:"CN02", code:"CN02", name:"AnLaundry - Hòa Hưng", address:"Hòa Hưng, Quận 10", active:true }
     ],
     services: [
