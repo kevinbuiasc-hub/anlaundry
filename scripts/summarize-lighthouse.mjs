@@ -67,7 +67,12 @@ if (!reports.length) {
       renderBlocking: items(audits, 'render-blocking-resources'),
       unoptimizedImages: items(audits, 'uses-optimized-images'),
       modernImageOpportunities: items(audits, 'modern-image-formats'),
-      fontDisplayOpportunities: items(audits, 'font-display')
+      fontDisplayOpportunities: items(audits, 'font-display'),
+      thirdPartyWork: items(audits, 'third-party-summary', 10),
+      mainThreadWork: items(audits, 'mainthread-work-breakdown', 10),
+      scriptBootup: items(audits, 'bootup-time', 10),
+      longTasks: items(audits, 'long-tasks', 10),
+      unusedJavaScript: items(audits, 'unused-javascript', 10)
     }));
   }
 }
