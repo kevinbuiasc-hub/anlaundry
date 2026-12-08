@@ -40,7 +40,8 @@ function setAttr(tag, name, value) {
 
 for (const entry of htmlRoots) {
   for (const htmlFile of await collectHtml(entry)) {
-    let originalHtml = await fs.readFile(htmlFile, 'utf8');
+    const originalFile = await fs.readFile(htmlFile, 'utf8');
+    let originalHtml = originalFile;
 
     // Warm up Google Fonts and preload the locally hosted Poppins face used by headings.
     if (originalHtml.includes('fonts.googleapis.com') &&
@@ -120,7 +121,7 @@ for (const entry of htmlRoots) {
       html = html.slice(0, position) + newTag + html.slice(position + oldTag.length);
       cursor = position + newTag.length;
     }
-    if (html !== originalHtml) await fs.writeFile(htmlFile, html);
+    if (html !== originalFile) await fs.writeFile(htmlFile, html);
     stats.pages++;
   }
 }
