@@ -1,63 +1,111 @@
-# Technical SEO audit — An Laundry
+# Technical SEO and Performance Audit — An Laundry
 **Audit date:** 2026-12-08  
 **Repository:** kevinbuiasc-hub/anlaundry  
-**Branch audited:** main  
-**Scope:** Source-level review of homepage, blog listing, 10 published article pages, legacy redirect pages, robots.txt and sitemap.xml.
+**Audit branch:** seo/technical-audit-2026-12-08  
+**Scope:** Source review of homepage, blog index, 10 published articles, legacy redirects, robots.txt, sitemap.xml; production asset build; Lighthouse CI on homepage and blog index.
 
 ## Executive summary
-The repository has a sound SEO baseline: Vietnamese language declaration, mobile viewport, homepage title/description/canonical, crawlable robots rules, an XML sitemap, one H1 on the homepage and each published article, and syntactically valid JSON-LD on the pages checked.
 
-One concrete canonical issue was corrected on the audit branch: the legacy /gioi-thieu/ redirect had a canonical URL containing a fragment (/#about). The canonical tag was removed because the page is intentionally noindex, follow and redirects users to a section of the homepage; a canonical tag is unnecessary on this redirect document.
+The repository has a solid technical SEO baseline. The performance changes are prepared on this branch and have passed the automated build plus Lighthouse CI workflow.
 
-No broad or risky changes were made to the live production branch.
+Completed on this branch:
+- Removed Tailwind Play CDN from 13 public HTML/template files and replaced it with a compiled, minified static stylesheet.
+- Generated 15 WebP assets for the live site's referenced raster images, including a dedicated 960 × 960 homepage LCP image.
+- Added intrinsic width and height to 66 image elements where source metadata was available.
+- Added lazy loading and asynchronous decoding to below-the-fold images; prioritized the first content image.
+- Added Google Fonts preconnects and preload for the locally hosted Poppins regular font.
+- Added Lighthouse CI for mobile and desktop, plus automated Core Web Vitals diagnostics.
 
-## Checks passed
+The production `main` branch has not been changed. The changes are in Pull Request #5 and are not live until merged and deployed.
+
+## Baseline SEO checks
+
 | Area | Result | Evidence |
 |---|---|---|
-| Language and mobile | Pass | HTML pages declare lang=vi and viewport metadata |
+| Language and mobile | Pass | HTML pages declare `lang="vi"` and viewport metadata |
 | Homepage metadata | Pass | Title, description, self-referencing HTTPS canonical, Open Graph and Twitter metadata |
-| Homepage headings | Pass | Exactly one H1 |
-| Published article metadata | Pass | Each of the 10 published posts checked has a title, meta description, canonical, index, follow, and exactly one H1 |
-| Structured data syntax | Pass | JSON-LD parsed successfully on all checked pages that contain it |
-| Robots policy | Pass in source | Allow: /, Disallow: /canva-preview/, and sitemap declaration are present |
-| Sitemap structure | Pass in source | XML urlset contains homepage, blog index and 10 published posts; noindex legacy category route is excluded |
-| Image alternative text | Pass for content images checked | The only image without alt on the homepage is the hidden Meta tracking pixel |
+| Headings | Pass | One H1 on homepage and each published article checked |
+| Published article metadata | Pass | Title, description, canonical, index/follow and one H1 on all 10 published articles |
+| Structured data syntax | Pass | JSON-LD parsed successfully on checked pages |
+| Robots policy | Pass in source | `Allow: /`, `Disallow: /canva-preview/`, sitemap declaration |
+| Sitemap structure | Pass in source | Homepage, blog index and 10 published articles; noindex legacy category excluded |
+| Content image alt | Pass | Checked content images have alternative text; hidden Meta tracking pixel is intentionally decorative |
 
-## Fixed on this branch
-### Legacy /gioi-thieu/ canonical
-- Before: noindex, follow page redirected to /#about but declared https://www.anlaundry.com/#about as canonical.
-- Change: removed the canonical tag. The page remains a noindex redirect and its redirect behavior is unchanged.
-- File: gioi-thieu/index.html
+## Fixes implemented on this branch
 
-## Findings and recommended follow-up
-### Medium — Tailwind Play CDN is loaded in production
-The homepage and blog article template load https://cdn.tailwindcss.com. Tailwind's browser/CDN build is convenient for prototyping but adds runtime work and is not the preferred production delivery method.
-**Recommendation:** build and serve a static, minified CSS file from the repository. Before changing it, inventory all Tailwind classes used across every HTML page and verify responsive states, interactive components and article layouts. This is a performance improvement recommendation, not a measured Core Web Vitals failure.
+### 1. Tailwind CDN replaced with static CSS
 
-### Medium — Explicit image dimensions are mostly absent
-Most content images do not declare both width and height. Browsers may not reserve the correct aspect ratio before image download, which can contribute to layout shift.
-**Recommendation:** add intrinsic dimensions (or a reliable aspect-ratio) to content images using the real source dimensions. Do not guess dimensions. Keep the primary/LCP image eager or high-priority and lazy-load below-the-fold images.
+- Removed `https://cdn.tailwindcss.com` from the 13 public HTML/template files.
+- Added `assets/css/tailwind.min.css`, generated with Tailwind CSS 3.4.17.
+- Compiled CSS size: 31,111 bytes (about 30.4 KiB).
+- Added `tailwind.config.cjs`, package scripts and pinned build dependencies.
+- Added a GitHub Actions workflow that builds CSS and commits generated assets to the PR branch.
 
-### Medium — Core Web Vitals and live HTTP behavior still need field/lab verification
-A source review cannot establish actual LCP, INP, CLS, mobile performance, server response codes, redirect chains, or Googlebot's live access. The web inspection in this audit could read the homepage but could not retrieve /robots.txt and /sitemap.xml directly.
-**Recommendation:** run PageSpeed Insights for mobile and desktop, review Search Console Page Indexing and Core Web Vitals, and confirm that the live robots and sitemap URLs return HTTP 200 with the expected content.
+The excluded `/canva-preview/` development preview remains outside this production change and is disallowed by robots.txt.
 
-### Low — Sitemap lastmod consistency
-One listed article URL currently has no lastmod value. This is optional in the sitemap protocol and is not an indexing blocker. Add it only when the actual last significant modification date is known; do not fabricate dates.
+### 2. Image optimization
 
-### Low — Structured data enrichment opportunity
-The homepage already has Organization and two DryCleaningOrLaundry entities. Consider adding stable absolute @id values, business URLs and verified branch details consistently. Only add details such as geo coordinates, postal codes, social profiles or opening-hour exceptions after they are verified against the real business information.
+- Generated 15 WebP assets for referenced site images; original source files are retained for rollback.
+- Added width and height to 66 image elements using actual image metadata.
+- Below-the-fold images use lazy loading and asynchronous decoding.
+- The first content image is eager and uses high fetch priority.
+- Added a dedicated homepage hero variant at 960 × 960, with an image preload hint.
 
-## Not changed
-- robots.txt: no source-level blocking issue found.
-- sitemap.xml: no malformed XML or noindex URL inclusion found in the source reviewed.
-- Published article canonicals and index directives: no obvious mismatch found.
-- Legacy /blog/kien-thuc-giat-say/ route: it is marked noindex, follow, points to the blog index and is not included in the sitemap; retained as a legacy route.
+Homepage hero image size:
+- Original JPEG: 501,475 bytes
+- Dedicated LCP WebP: 105,554 bytes
+- Reduction: approximately 79%
 
-## Verification required after deployment
-1. Confirm https://www.anlaundry.com/robots.txt and https://www.anlaundry.com/sitemap.xml return HTTP 200.
-2. Inspect /gioi-thieu/ to confirm it still redirects to /#about and remains noindex.
-3. Run PageSpeed Insights (mobile and desktop) and compare LCP, INP and CLS.
-4. In Google Search Console, inspect the homepage and a representative article, then review Page Indexing and Core Web Vitals reports.
+### 3. Font loading
 
-**Audit limitation:** This is a repository/source-level audit plus a public homepage inspection, not a complete authenticated crawl or a Search Console/CrUX report. No ranking, indexation or performance score is claimed.
+- Added preconnect hints for Google Fonts origins where Google Fonts is used.
+- Preloaded the local Poppins regular WOFF2 font used by headings.
+- Kept `font-display: swap` in the shared typography stylesheet.
+
+### 4. Legacy canonical
+
+Removed the fragment canonical from `gioi-thieu/index.html`. The page remains `noindex, follow` and retains its redirect to `/#about`.
+
+## Lighthouse CI results
+
+Automated lab tests ran on the built static site in GitHub Actions. One run per URL and device profile was used; Lighthouse results can vary between runs.
+
+| Page | Device | Performance | FCP | LCP | CLS | TBT |
+|---|---|---:|---:|---:|---:|---:|
+| Homepage | Mobile | 79 | 2.5 s | 4.1 s | 0.019 | 223 ms |
+| Blog index | Mobile | 93 | 2.2 s | 2.9 s | 0.017 | 22 ms |
+| Homepage | Desktop | 98 | 0.8 s | 1.1 s | 0.001 | 36 ms |
+| Blog index | Desktop | 98 | 0.8 s | 1.0 s | 0.000 | 2 ms |
+
+Interpretation:
+- Desktop performance is strong in this lab run.
+- Mobile blog index is substantially improved and close to the LCP target.
+- Mobile homepage still needs work: LCP is above the 2.5 s target and TBT is slightly above the 200 ms good threshold.
+- CLS is within the good range in the tested runs.
+
+### Remaining mobile homepage issue: third-party tracking JavaScript
+
+Lighthouse diagnostics identify the following third-party scripts on the homepage:
+- Google Tag Manager
+- Meta Pixel (`connect.facebook.net`)
+- TikTok Pixel (`analytics.tiktok.com`)
+
+The report flags substantial unused JavaScript for these third-party resources, and long tasks include Meta, TikTok and GTM scripts. Deferring their initialization until after the page load/idle period is a likely next optimization, but it changes when PageView and remarketing events are sent. This has deliberately not been changed without approval.
+
+## Not changed / verification still required
+
+- `robots.txt` and `sitemap.xml`: source-level checks passed, but confirm live HTTP 200 responses after deployment.
+- Sitemap `lastmod`: one article entry has no lastmod; optional, and should only be added with a verified modification date.
+- Structured data: homepage already includes Organization and two DryCleaningOrLaundry entities. Enrich only with verified branch details.
+- Core Web Vitals field data: Lighthouse CI is a lab test. Real-user LCP, INP and CLS must be checked in Search Console / CrUX after deployment.
+- Live HTTP status, redirect chains, Googlebot access and full-site broken-link crawl still require production verification.
+
+## Post-merge checklist
+
+1. Confirm `/assets/css/tailwind.min.css` and all referenced WebP images return HTTP 200.
+2. Confirm `/robots.txt` and `/sitemap.xml` return HTTP 200.
+3. Inspect the homepage and a representative article on mobile and desktop.
+4. Re-run PageSpeed Insights against the live domain.
+5. Review Search Console Page Indexing and Core Web Vitals after enough field data is available.
+
+**Audit limitation:** This report combines source-level review and Lighthouse lab tests on the PR build. It does not claim production deployment, Google indexation, CrUX field performance or rankings.
