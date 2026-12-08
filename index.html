@@ -70,48 +70,76 @@
 
   <!-- LocalBusiness structured data: each branch is represented separately. -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "#organization",
-        "name": "An Laundry"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.anlaundry.com/#organization",
+      "name": "An Laundry",
+      "url": "https://www.anlaundry.com/"
+    },
+    {
+      "@type": "DryCleaningOrLaundry",
+      "@id": "https://www.anlaundry.com/#hiep-binh",
+      "name": "An Laundry Hiệp Bình",
+      "parentOrganization": {
+        "@id": "https://www.anlaundry.com/#organization"
       },
-      {
-        "@type": "DryCleaningOrLaundry",
-        "@id": "#hiep-binh",
-        "name": "An Laundry Hiệp Bình",
-        "parentOrganization": { "@id": "#organization" },
-        "description": "Dịch vụ giặt sấy quần áo, giặt riêng từng đơn. Giá giặt sấy quần áo thông thường 15.000đ/kg, bao gồm giặt, sấy và gấp gọn.",
-        "telephone": "+84839649049",
-        "priceRange": "15.000đ/kg",
-        "openingHours": "Mo-Su 07:00-21:00",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ)",
-          "addressLocality": "Thành phố Hồ Chí Minh",
-          "addressCountry": "VN"
-        }
-      },
-      {
-        "@type": "DryCleaningOrLaundry",
-        "@id": "#hoa-hung",
-        "name": "An Laundry Hòa Hưng",
-        "parentOrganization": { "@id": "#organization" },
-        "description": "Dịch vụ giặt sấy quần áo, giặt riêng từng đơn. Giá giặt sấy quần áo thông thường 15.000đ/kg, bao gồm giặt, sấy và gấp gọn.",
-        "telephone": "+84839649049",
-        "priceRange": "15.000đ/kg",
-        "openingHours": "Mo-Su 07:00-21:00",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "463B/84 Cách Mạng Tháng 8, Hòa Hưng",
-          "addressLocality": "Thành phố Hồ Chí Minh",
-          "addressCountry": "VN"
-        }
+      "description": "Dịch vụ giặt sấy quần áo, giặt riêng từng đơn. Giá giặt sấy quần áo thông thường 15.000đ/kg, bao gồm giặt, sấy và gấp gọn.",
+      "telephone": "+84839649049",
+      "priceRange": "15.000đ/kg",
+      "openingHours": "Mo-Su 07:00-21:00",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ)",
+        "addressLocality": "Thành phố Hồ Chí Minh",
+        "addressCountry": "VN"
       }
-    ]
-  }
+    },
+    {
+      "@type": "DryCleaningOrLaundry",
+      "@id": "https://www.anlaundry.com/#hoa-hung",
+      "name": "An Laundry Hòa Hưng",
+      "parentOrganization": {
+        "@id": "https://www.anlaundry.com/#organization"
+      },
+      "description": "Dịch vụ giặt sấy quần áo, giặt riêng từng đơn. Giá giặt sấy quần áo thông thường 15.000đ/kg, bao gồm giặt, sấy và gấp gọn.",
+      "telephone": "+84839649049",
+      "priceRange": "15.000đ/kg",
+      "openingHours": "Mo-Su 07:00-21:00",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "463B/84 Cách Mạng Tháng 8, Hòa Hưng",
+        "addressLocality": "Thành phố Hồ Chí Minh",
+        "addressCountry": "VN"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.anlaundry.com/#website",
+      "url": "https://www.anlaundry.com/",
+      "name": "An Laundry",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://www.anlaundry.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.anlaundry.com/#webpage",
+      "url": "https://www.anlaundry.com/",
+      "name": "Giặt sấy An Laundry | Dịch vụ giặt sấy sạch thơm mỗi ngày",
+      "inLanguage": "vi-VN",
+      "isPartOf": {
+        "@id": "https://www.anlaundry.com/#website"
+      },
+      "about": {
+        "@id": "https://www.anlaundry.com/#organization"
+      }
+    }
+  ]
+}
   </script>
 
   <style>
@@ -619,7 +647,7 @@
             </div>
           </div>
           <div id="homeBranchList" class="space-y-3" role="region" aria-label="Danh sách chi nhánh An Laundry">
-            <article data-home-branch-card data-area="hiep-binh" data-search="an laundry hiệp bình 18a đường số 16 khu phố 4 thành phố hồ chí minh thủ đức" class="flex flex-col justify-between gap-5 rounded-2xl border border-[#E8F1F5] p-5 transition hover:border-brand-cyan/40 hover:shadow-soft sm:p-6 xl:flex-row xl:items-center">
+            <article data-home-branch-card data-area="hiep-binh" data-search="an laundry hiệp bình 18a đường số 16 khu phố 48 thành phố hồ chí minh thủ đức" class="flex flex-col justify-between gap-5 rounded-2xl border border-[#E8F1F5] p-5 transition hover:border-brand-cyan/40 hover:shadow-soft sm:p-6 xl:flex-row xl:items-center">
               <div class="min-w-0"><div class="mb-2 flex flex-wrap items-center gap-3"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-bold text-brand-navy">CN 01</span><h3 class="font-display text-lg font-bold text-brand-navy sm:text-xl">An Laundry – Hiệp Bình</h3><span class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7FC] px-3 py-1 text-xs font-semibold text-brand-cyan"><span class="h-2 w-2 rounded-full bg-brand-cyan"></span>07:00 – 21:00</span></div>
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 sm:text-base"><span class="inline-flex items-center gap-2"><svg class="h-5 w-5 shrink-0 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh</span><a href="tel:0839649049" class="inline-flex items-center gap-2 font-semibold text-brand-navy hover:text-brand-cyan">☎ 0839 649 049</a></div>
                 <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-medium text-[#31596B]">Giặt sấy quần áo</span><span class="rounded-lg bg-[#EAF7FC] px-3 py-1 text-xs font-medium text-[#31596B]">Giao nhận theo yêu cầu</span></div></div>
