@@ -1,0 +1,68 @@
+name: Build static performance assets
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'index.html'
+      - 'blog/**/*.html'
+      - 'gioi-thieu/**/*.html'
+      - 'assets/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'tailwind.config.cjs'
+      - '.lighthouserc.*.json'
+      - '.github/workflows/build-static-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pinned build tools
+        run: npm install --no-audit --no-fund
+
+      - name: Build production CSS and optimized images
+        run: npm run build
+
+      - name: Commit generated production assets to the pull request branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No generated asset changes to commit."
+          else
+            git commit -m "Build optimized CSS and WebP image assets"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
+
+      - name: Run mobile Lighthouse CI
+        run: npx lhci autorun --config=.lighthouserc.mobile.json
+
+      - name: Run desktop Lighthouse CI
+        run: npx lhci autorun --config=.lighthouserc.desktop.json
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: anlaundry-lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: warn
