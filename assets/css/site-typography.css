@@ -108,6 +108,15 @@ main #related-posts a:hover,
 main #related-posts a:focus-visible{
   color:#0DADD2!important;
 }
+main nav a.toc-link,
+main nav a.toc-link.active,
+main nav a.toc-link[aria-current]{
+  color:#033954!important;
+}
+main nav a.toc-link:hover,
+main nav a.toc-link:focus-visible{
+  color:#0DADD2!important;
+}
 [data-qty-change]{
   min-width:44px;
   min-height:44px;
