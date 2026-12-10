@@ -94,6 +94,10 @@ main .article-content a{
   text-decoration:underline;
   text-underline-offset:3px;
 }
+main .article-content a:hover,
+main .article-content a:focus-visible{
+  color:#0DADD2;
+}
 [data-qty-change]{
   min-width:44px;
   min-height:44px;
