@@ -89,14 +89,24 @@ main table{
 main pre{max-width:100%;overflow-x:auto}
 main .article-content img{height:auto;max-width:100%}
 main .article-content p,main .article-content li{color:#334155}
-main .article-content a{
-  color:#033954;
+main .article-content a,
+main article a[href^="/blog/"]{
+  color:#033954!important;
   text-decoration:underline;
   text-underline-offset:3px;
 }
 main .article-content a:hover,
-main .article-content a:focus-visible{
-  color:#0DADD2;
+main .article-content a:focus-visible,
+main article a[href^="/blog/"]:hover,
+main article a[href^="/blog/"]:focus-visible{
+  color:#0DADD2!important;
+}
+main #related-posts a{
+  color:#033954!important;
+}
+main #related-posts a:hover,
+main #related-posts a:focus-visible{
+  color:#0DADD2!important;
 }
 [data-qty-change]{
   min-width:44px;
