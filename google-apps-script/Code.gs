@@ -119,7 +119,8 @@ function doPost(e) {
 }
 
 function clean_(value, maxLength) {
-  return String(value || "").replace(/[<>]/g, "").trim().slice(0, maxLength);
+  const text = String(value || "").replace(/[<>]/g, "").trim().slice(0, maxLength);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function resultPage_(ok, message) {
@@ -128,5 +129,5 @@ function resultPage_(ok, message) {
     '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
     'window.top.postMessage(' + payload + ', "*");' +
     '</script></body></html>'
-  );
+  ).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
