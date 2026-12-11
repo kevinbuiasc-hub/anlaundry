@@ -15,7 +15,7 @@
   </script>
   <style>
     @font-face{font-family:"DesignerVN Poppins";src:url("/assets/fonts/DesignerVN-Poppins-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-    body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}h1,h2,h3{font-family:"DesignerVN Poppins",sans-serif}
+    body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}h1,h2,h3,h4,h5,h6{font-family:"DesignerVN Poppins",sans-serif!important;font-weight:400!important}
     .field{width:100%;border:1px solid #E2E8F0;border-radius:13px;padding:12px 14px;background:#fff;color:#033954;outline:none;transition:border-color .2s,box-shadow .2s}
     .field:focus{border-color:#0DADD2;box-shadow:0 0 0 3px #0DADD220}
     .field-label{display:block;margin-bottom:7px;font-size:12px;font-weight:700;color:#033954}
@@ -279,6 +279,20 @@
   </footer>
 
   <iframe name="bookingResponse" id="bookingResponse" title="Kết quả gửi đặt lịch" class="hidden"></iframe>
+  <div id="bookingThankYou" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#033954]/65 px-4 py-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" aria-describedby="thankYouDescription">
+    <div class="relative w-full max-w-md overflow-hidden rounded-[28px] bg-white p-7 text-center shadow-2xl sm:p-9">
+      <button type="button" id="closeThankYou" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-xl text-slate-500 transition hover:bg-slate-200" aria-label="Đóng thông báo">×</button>
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#E7F7FC] text-3xl text-[#0DADD2]" aria-hidden="true">✓</div>
+      <p class="mt-5 text-[10px] font-bold tracking-[.18em] text-[#0DADD2]">AN LAUNDRY · ĐẶT LỊCH THÀNH CÔNG</p>
+      <h2 id="thankYouTitle" class="mt-3 font-display text-2xl text-[#033954] sm:text-3xl">Cảm ơn bạn đã đặt lịch!</h2>
+      <p id="thankYouDescription" class="mt-3 text-sm leading-6 text-slate-600">An Laundry đã nhận được yêu cầu của bạn. Nhân viên sẽ liên hệ để xác nhận thời gian nhận đồ và chi phí trước khi thực hiện dịch vụ.</p>
+      <div class="mt-6 rounded-2xl bg-[#F2FAFC] px-4 py-3 text-xs leading-5 text-[#033954]">Cần hỗ trợ nhanh? Gọi An Laundry <strong>0839 649 049</strong>.</div>
+      <div class="mt-6 flex flex-col gap-2 sm:flex-row">
+        <a href="tel:0839649049" class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0DADD2] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0B93B3]">Gọi An Laundry</a>
+        <button type="button" id="thankYouDone" class="inline-flex flex-1 items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-[#033954] transition hover:bg-slate-50">Hoàn tất</button>
+      </div>
+    </div>
+  </div>
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqukLP6VYWHh4LwZbyfJHXcO-fBzWh9iKpHGJxebe4-c8o-VP4caxmfuhuLAFKSwzl/exec";
     const form=document.getElementById("bookingForm");
@@ -357,6 +371,14 @@
     ["customerName","phone"].forEach(id=>document.getElementById(id).addEventListener("input",updateSummary));
     dateInput.addEventListener("change",()=>{dateQuick.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.date===dateInput.value)));updateSummary();});
     function showMessage(text,ok){messageBox.textContent=text;messageBox.className="mx-5 mb-5 rounded-xl px-4 py-3 text-sm sm:mx-7 "+(ok?"bg-green-50 text-green-800":"bg-red-50 text-red-700");}
+    const thankYouModal=document.getElementById("bookingThankYou");
+    const closeThankYou=()=>{thankYouModal.classList.add("hidden");thankYouModal.classList.remove("flex");document.body.classList.remove("overflow-hidden");};
+    const openThankYou=()=>{thankYouModal.classList.remove("hidden");thankYouModal.classList.add("flex");document.body.classList.add("overflow-hidden");document.getElementById("closeThankYou").focus();};
+    document.getElementById("closeThankYou").addEventListener("click",closeThankYou);
+    document.getElementById("thankYouDone").addEventListener("click",closeThankYou);
+    thankYouModal.addEventListener("click",event=>{if(event.target===thankYouModal)closeThankYou();});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!thankYouModal.classList.contains("hidden"))closeThankYou();});
+
     form.addEventListener("submit",e=>{
       e.preventDefault();syncDelivery();updateSummary();
       if(!form.reportValidity())return;
@@ -366,7 +388,7 @@
       const listener=event=>{
         if(!event.data||event.data.type!=="anlaundry-booking-result")return;
         window.removeEventListener("message",listener);button.disabled=false;button.innerHTML='Xác nhận đặt lịch <span aria-hidden="true">➜</span>';
-        if(event.data.ok){showMessage("An Laundry đã nhận được yêu cầu. Nhân viên sẽ liên hệ xác nhận lịch hẹn và chi phí.",true);form.reset();pickup.value="18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh";same.checked=true;dateInput.value=isoDate(today);timeInput.value="09:00 – 11:30";weight.value=5;syncDelivery();updateSummary();}
+        if(event.data.ok){openThankYou();form.reset();pickup.value="18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh";same.checked=true;dateInput.value=isoDate(today);timeInput.value="09:00 – 11:30";weight.value=5;syncDelivery();updateSummary();}
         else showMessage(event.data.message||"Chưa gửi được yêu cầu. Vui lòng gọi 0839 649 049.",false);
       };
       window.addEventListener("message",listener);
