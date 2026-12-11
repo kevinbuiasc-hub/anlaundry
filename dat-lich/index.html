@@ -362,7 +362,7 @@
       pickup.value=addresses[btn.dataset.branch]||"";
       if(btn.dataset.branch==="custom")pickup.placeholder="Nhập địa chỉ nhận đồ của bạn";
       else pickup.placeholder="";
-syncDelivery();updateSummary();
+      syncDelivery();updateSummary();
     }));
     function syncDelivery(){
       if(same.checked){deliveryHidden.value=pickup.value;document.getElementById("deliveryWrap").classList.add("hidden");}
