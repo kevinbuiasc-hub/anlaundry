@@ -362,20 +362,7 @@
       pickup.value=addresses[btn.dataset.branch]||"";
       if(btn.dataset.branch==="custom")pickup.placeholder="Nhập địa chỉ nhận đồ của bạn";
       else pickup.placeholder="";
-      const mobileMenuBtn=document.getElementById("mobileMenuBtn");
-    const mobileMenu=document.getElementById("mobileMenu");
-    mobileMenuBtn.addEventListener("click",()=>{
-      const isExpanded=mobileMenuBtn.getAttribute("aria-expanded")==="true";
-      mobileMenuBtn.setAttribute("aria-expanded",String(!isExpanded));
-      mobileMenuBtn.setAttribute("aria-label",isExpanded?"Mở menu điều hướng":"Đóng menu điều hướng");
-      mobileMenu.classList.toggle("hidden",isExpanded);
-    });
-    mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-      mobileMenu.classList.add("hidden");
-      mobileMenuBtn.setAttribute("aria-expanded","false");
-      mobileMenuBtn.setAttribute("aria-label","Mở menu điều hướng");
-    }));
-    syncDelivery();updateSummary();
+syncDelivery();updateSummary();
     }));
     function syncDelivery(){
       if(same.checked){deliveryHidden.value=pickup.value;document.getElementById("deliveryWrap").classList.add("hidden");}
@@ -443,6 +430,19 @@
       form.action=GOOGLE_SCRIPT_URL;form.method="POST";form.target="bookingResponse";form.submit();
       setTimeout(()=>{if(button.disabled){button.disabled=false;button.innerHTML='Xác nhận đặt lịch <span aria-hidden="true">➜</span>';showMessage("Chưa nhận được phản hồi từ hệ thống. Vui lòng gọi 0839 649 049 để được hỗ trợ.",false);window.removeEventListener("message",listener);}},20000);
     });
+    const mobileMenuBtn=document.getElementById("mobileMenuBtn");
+    const mobileMenu=document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click",()=>{
+      const isExpanded=mobileMenuBtn.getAttribute("aria-expanded")==="true";
+      mobileMenuBtn.setAttribute("aria-expanded",String(!isExpanded));
+      mobileMenuBtn.setAttribute("aria-label",isExpanded?"Mở menu điều hướng":"Đóng menu điều hướng");
+      mobileMenu.classList.toggle("hidden",isExpanded);
+    });
+    mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+      mobileMenu.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded","false");
+      mobileMenuBtn.setAttribute("aria-label","Mở menu điều hướng");
+    }));
     syncDelivery();updateSummary();
   </script>
 </body>
