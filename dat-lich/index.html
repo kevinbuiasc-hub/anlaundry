@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0DADD2">
+  <title>Đặt lịch giặt sấy giao nhận tận nơi | An Laundry</title>
+  <meta name="description" content="Đặt lịch để An Laundry đến nhận quần áo và giao tận nơi. Chọn địa chỉ, ngày và khung giờ thuận tiện.">
+  <link rel="canonical" href="https://www.anlaundry.com/dat-lich/">
+  <link rel="icon" href="/assets/faviconweb.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{cyan:'#0DADD2',navy:'#033954',bg:'#F7F9FC'}}}}};</script>
+  <style>body{font-family:Inter,sans-serif;background:#F7F9FC;color:#383838}h1,h2{font-family:Poppins,sans-serif}.field{width:100%;border:1px solid #dbe5eb;border-radius:12px;padding:13px 14px;background:#fff;color:#033954;outline:none}.field:focus{border-color:#0DADD2;box-shadow:0 0 0 3px #0DADD220}.field-label{display:block;font-size:13px;font-weight:700;color:#033954;margin-bottom:7px}.required{color:#dc2626}.hint{font-size:12px;color:#64748b;margin-top:5px}</style>
+</head>
+<body>
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="/" aria-label="An Laundry - Trang chủ"><img src="/assets/Logo%20An%20Laundry.svg" alt="An Laundry" class="h-12 w-auto"></a>
+      <a href="tel:0839649049" class="text-sm font-bold text-brand-navy">Hotline 0839 649 049</a>
+    </div>
+  </header>
+  <main class="max-w-3xl mx-auto px-4 py-9 sm:py-14">
+    <div class="text-center mb-8">
+      <span class="inline-flex rounded-full bg-cyan-50 text-brand-cyan px-4 py-2 text-xs font-bold tracking-wide">DỊCH VỤ GIAO NHẬN TẬN NƠI</span>
+      <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mt-4">Đặt lịch giặt sấy</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-3 leading-7">An Laundry đến nhận đồ theo lịch hẹn và giao lại tận nơi. Vui lòng cung cấp thông tin để nhân viên liên hệ xác nhận.</p>
+    </div>
+
+    <form id="bookingForm" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <section class="space-y-4">
+        <h2 class="text-lg font-bold text-brand-navy">1. Thông tin khách hàng</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="field-label" for="customerName">Họ và tên <span class="required">*</span></label><input class="field" id="customerName" name="customerName" autocomplete="name" maxlength="100" required placeholder="Nhập họ tên"></div>
+          <div><label class="field-label" for="phone">Số điện thoại <span class="required">*</span></label><input class="field" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required pattern="[0-9+(). -]{9,20}" placeholder="Ví dụ: 09xx xxx xxx"></div>
+        </div>
+        <div><label class="field-label" for="pickupAddress">Địa chỉ nhận đồ <span class="required">*</span></label><textarea class="field" id="pickupAddress" name="pickupAddress" rows="2" maxlength="500" autocomplete="street-address" required placeholder="Số nhà, tên đường, phường/xã..."></textarea></div>
+        <div><label class="field-label" for="deliveryAddress">Địa chỉ giao đồ <span class="required">*</span></label><textarea class="field" id="deliveryAddress" name="deliveryAddress" rows="2" maxlength="500" required placeholder="Nhập địa chỉ giao đồ; nếu giống địa chỉ nhận, có thể chọn bên dưới"></textarea><label class="mt-2 inline-flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" id="sameAddress" class="accent-[#0DADD2]"> Địa chỉ giao giống địa chỉ nhận</label></div>
+      </section>
+
+      <section class="space-y-4 border-t border-slate-100 pt-6">
+        <h2 class="text-lg font-bold text-brand-navy">2. Lịch nhận đồ</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="field-label" for="pickupDate">Ngày nhận đồ <span class="required">*</span></label><input class="field" id="pickupDate" name="pickupDate" type="date" required></div>
+          <div><label class="field-label" for="pickupTime">Khung giờ nhận <span class="required">*</span></label><select class="field" id="pickupTime" name="pickupTime" required><option value="">Chọn khung giờ</option><option>07:00 – 09:00</option><option>09:00 – 11:00</option><option>11:00 – 13:00</option><option>13:00 – 15:00</option><option>15:00 – 17:00</option><option>17:00 – 19:00</option><option>19:00 – 21:00</option></select></div>
+        </div>
+        <p class="hint">Khung giờ hoạt động nhận đồ: 07:00 – 21:00. Lịch hẹn sẽ được nhân viên xác nhận qua điện thoại.</p>
+      </section>
+
+      <section class="space-y-4 border-t border-slate-100 pt-6">
+        <h2 class="text-lg font-bold text-brand-navy">3. Dịch vụ</h2>
+        <div><label class="field-label" for="service">Dịch vụ cần sử dụng <span class="required">*</span></label><select class="field" id="service" name="service" required><option value="">Chọn dịch vụ</option><option>Giặt sấy quần áo</option><option>Giặt chăn mền</option><option>Giặt gấu bông / thú bông</option><option>Giặt khăn Spa</option><option>Dịch vụ khác</option></select></div>
+        <div><label class="field-label" for="note">Ghi chú thêm</label><textarea class="field" id="note" name="note" rows="3" maxlength="1000" placeholder="Số lượng đồ, yêu cầu riêng hoặc hướng dẫn tìm địa chỉ..."></textarea></div>
+      </section>
+
+      <div class="hidden" aria-hidden="true"><label for="website">Không điền mục này</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p id="formMessage" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+      <button id="submitButton" type="submit" class="w-full rounded-full bg-brand-cyan px-6 py-4 text-base font-bold text-white shadow-lg transition hover:bg-[#0B93B3] disabled:opacity-60">ĐẶT LỊCH NHẬN ĐỒ</button>
+      <p class="text-center text-xs text-slate-500 leading-6">Bằng việc gửi biểu mẫu, bạn đồng ý để An Laundry liên hệ xác nhận lịch giao nhận. Thông tin chỉ được sử dụng để xử lý yêu cầu đặt lịch.</p>
+    </form>
+    <p class="text-center text-sm text-slate-500 mt-6"><a href="/" class="font-semibold text-brand-navy hover:text-brand-cyan">← Quay lại trang chủ</a></p>
+  </main>
+
+  <iframe name="bookingResponse" id="bookingResponse" title="Kết quả gửi đặt lịch" class="hidden"></iframe>
+  <script>
+    // Paste the deployed Google Apps Script Web App URL here after setup.
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqukLP6VYWHh4LwZbyfJHXcO-fBzWh9iKpHGJxebe4-c8o-VP4caxmfuhuLAFKSwzl/exec";
+    const form = document.getElementById("bookingForm");
+    const dateInput = document.getElementById("pickupDate");
+    const today = new Date();
+    dateInput.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
+    const sameAddress = document.getElementById("sameAddress");
+    sameAddress.addEventListener("change", () => {
+      const delivery = document.getElementById("deliveryAddress");
+      if (sameAddress.checked) delivery.value = document.getElementById("pickupAddress").value;
+      delivery.readOnly = sameAddress.checked;
+      if (!sameAddress.checked) delivery.focus();
+    });
+    document.getElementById("pickupAddress").addEventListener("input", () => {
+      if (sameAddress.checked) document.getElementById("deliveryAddress").value = document.getElementById("pickupAddress").value;
+    });
+    const message = (text, success) => {
+      const box = document.getElementById("formMessage");
+      box.textContent = text;
+      box.className = "rounded-xl px-4 py-3 text-sm " + (success ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700");
+    };
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (GOOGLE_SCRIPT_URL.startsWith("PASTE_")) {
+        message("Form chưa được kết nối Google Sheets. An Laundry cần hoàn tất bước cấu hình Google Apps Script trước khi nhận đặt lịch trực tuyến.", false);
+        return;
+      }
+      const button = document.getElementById("submitButton");
+      button.disabled = true;
+      button.textContent = "ĐANG GỬI YÊU CẦU…";
+      message("Đang gửi yêu cầu đặt lịch…", true);
+      form.action = GOOGLE_SCRIPT_URL;
+      form.method = "POST";
+      form.target = "bookingResponse";
+      form.submit();
+      // The Apps Script response posts a result message to this page.
+      window.addEventListener("message", function onBookingResponse(event) {
+        if (!event.data || event.data.type !== "anlaundry-booking-result") return;
+        window.removeEventListener("message", onBookingResponse);
+        button.disabled = false;
+        button.textContent = "ĐẶT LỊCH NHẬN ĐỒ";
+        if (event.data.ok) {
+          message("An Laundry đã nhận được yêu cầu đặt lịch của bạn. Nhân viên sẽ liên hệ để xác nhận thời gian nhận đồ.", true);
+          form.reset();
+          dateInput.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
+          document.getElementById("deliveryAddress").readOnly = false;
+        } else {
+          message(event.data.message || "Chưa gửi được yêu cầu. Vui lòng thử lại hoặc gọi 0839 649 049.", false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
