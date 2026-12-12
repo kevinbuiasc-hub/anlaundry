@@ -151,15 +151,15 @@
           <section class="border-t border-slate-100 p-5 sm:p-7">
             <div class="mb-5 flex items-center gap-3"><span class="step-dot">2</span><div><h2 class="text-base font-semibold text-brand-ink">Địa chỉ nhận & giao đồ</h2><p class="text-[11px] text-slate-500">Chọn nhanh chi nhánh An Laundry hoặc nhập địa chỉ riêng</p></div></div>
             <div class="mb-4 flex flex-wrap gap-2">
-              <button type="button" class="choice px-3 py-2 text-[11px] font-bold text-brand-navy" data-branch="hiepbinh" aria-pressed="true">Chi nhánh Hiệp Bình</button>
+              <button type="button" class="choice px-3 py-2 text-[11px] font-bold text-brand-navy" data-branch="hiepbinh" aria-pressed="false">Chi nhánh Hiệp Bình</button>
               <button type="button" class="choice px-3 py-2 text-[11px] font-bold text-brand-navy" data-branch="hoahung" aria-pressed="false">Chi nhánh Hòa Hưng</button>
-              <button type="button" class="choice px-3 py-2 text-[11px] font-bold text-brand-navy" data-branch="custom" aria-pressed="false">+ Nhập địa chỉ riêng</button>
+              <button type="button" class="choice px-3 py-2 text-[11px] font-bold text-brand-navy" data-branch="custom" aria-pressed="true">+ Nhập địa chỉ riêng</button>
             </div>
-            <div><label class="field-label" for="pickupAddress">Địa chỉ nhận đồ <span class="text-red-500">*</span></label><input class="field text-sm" id="pickupAddress" name="pickupAddress" maxlength="500" required value="18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh"></div>
+            <div><label class="field-label" for="pickupAddress">Địa chỉ nhận đồ <span class="text-red-500">*</span></label><input class="field text-sm" id="pickupAddress" name="pickupAddress" maxlength="500" required placeholder="Ví dụ: 18A Đường số 16, Hiệp Bình, TP. Hồ Chí Minh"></div>
             <label class="mt-3 flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600"><input type="checkbox" id="sameAddress" class="h-4 w-4 accent-[#0DADD2]" checked> Giao trả đồ tại cùng địa chỉ nhận</label>
             <div id="deliveryWrap" class="mt-4 hidden"><label class="field-label" for="deliveryAddress">Địa chỉ giao đồ <span class="text-red-500">*</span></label><input class="field text-sm" id="deliveryAddress" maxlength="500" placeholder="Nhập địa chỉ giao đồ"></div>
-            <input type="hidden" id="deliveryAddressHidden" name="deliveryAddress" value="18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh">
-            <p class="mt-2 text-[10px] leading-5 text-slate-400">Địa chỉ chi nhánh Hiệp Bình: 18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh.</p>
+            <input type="hidden" id="deliveryAddressHidden" name="deliveryAddress" value="">
+            <p class="mt-2 text-xs leading-5 text-slate-500">Vui lòng nhập chính xác địa chỉ nhận đồ, gồm số nhà, tên đường, phường/xã và tên tòa nhà (nếu có), để nhân viên An Laundry đến đúng địa điểm.</p>
           </section>
 
           <section class="border-t border-slate-100 p-5 sm:p-7">
@@ -199,7 +199,7 @@
               <h2 class="font-display text-xl font-semibold">Chi tiết đơn dự kiến</h2>
               <div class="mt-5 space-y-4 text-xs">
                 <div class="border-b border-white/15 pb-3"><p class="text-white/50">Khách hàng</p><p id="summaryName" class="mt-1 font-semibold">Chưa nhập thông tin</p></div>
-                <div class="border-b border-white/15 pb-3"><p class="text-white/50">Địa chỉ nhận đồ</p><p id="summaryPickup" class="mt-1 leading-5 font-semibold">18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh</p></div>
+                <div class="border-b border-white/15 pb-3"><p class="text-white/50">Địa chỉ nhận đồ</p><p id="summaryPickup" class="mt-1 leading-5 font-semibold">Chưa nhập địa chỉ</p></div>
                 <div class="border-b border-white/15 pb-3"><p class="text-white/50">Địa chỉ giao đồ</p><p id="summaryDelivery" class="mt-1 leading-5 font-semibold">Như địa chỉ nhận đồ</p></div>
                 <div class="border-b border-white/15 pb-3"><p class="text-white/50">Ngày & khung giờ nhận</p><p id="summaryDate" class="mt-1 font-semibold text-cyan-200">Chưa chọn ngày · 09:00 – 11:30</p></div>
                 <div class="flex items-start justify-between gap-4"><div><p class="text-white/50">Dịch vụ & khối lượng ước tính</p><p id="summaryService" class="mt-1 font-semibold">Quần áo hằng ngày (~5 kg)</p></div><strong id="summaryWeight" class="whitespace-nowrap text-sm">75.000đ</strong></div>
@@ -365,7 +365,7 @@
       };
       pickup.readOnly=btn.dataset.branch!=="custom";
       pickup.value=addresses[btn.dataset.branch]||"";
-      if(btn.dataset.branch==="custom")pickup.placeholder="Nhập địa chỉ nhận đồ của bạn";
+      if(btn.dataset.branch==="custom")pickup.placeholder="Ví dụ: 18A Đường số 16, Hiệp Bình, TP. Hồ Chí Minh";
       else pickup.placeholder="";
       syncDelivery();updateSummary();
     }));
@@ -428,7 +428,7 @@
       const listener=event=>{
         if(!event.data||event.data.type!=="anlaundry-booking-result")return;
         window.removeEventListener("message",listener);button.disabled=false;button.innerHTML='Xác nhận đặt lịch <span aria-hidden="true">➜</span>';
-        if(event.data.ok){openThankYou();form.reset();pickup.value="18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ), TP. Hồ Chí Minh";same.checked=true;dateInput.value=isoDate(today);timeInput.value="09:00 – 11:30";weight.value=5;syncDelivery();updateSummary();}
+        if(event.data.ok){openThankYou();form.reset();pickup.value="";pickup.readOnly=false;pickup.placeholder="Ví dụ: 18A Đường số 16, Hiệp Bình, TP. Hồ Chí Minh";document.querySelectorAll("[data-branch]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.branch==="custom")));same.checked=true;dateInput.value=isoDate(today);timeInput.value="09:00 – 11:30";weight.value=5;syncDelivery();updateSummary();}
         else showMessage(event.data.message||"Chưa gửi được yêu cầu. Vui lòng gọi 0839 649 049.",false);
       };
       window.addEventListener("message",listener);
