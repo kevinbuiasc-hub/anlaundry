@@ -30,6 +30,17 @@
     header nav[aria-label="Điều hướng chính"] a{font-family:Inter,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.25!important;letter-spacing:0!important}
     header nav[aria-label="Điều hướng di động"]{font-family:Inter,sans-serif!important;font-size:14px!important;font-weight:500!important}
     header nav[aria-label="Điều hướng di động"] a{font-family:Inter,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:inherit!important;letter-spacing:0!important}
+    .booking-hero-visual{animation:booking-hero-enter .9s cubic-bezier(.2,.75,.25,1) both}
+    .booking-hero-glow{animation:booking-hero-glow 6s ease-in-out infinite}
+    .booking-hero-frame{position:relative;isolation:isolate;transform:translateZ(0);box-shadow:0 28px 70px -35px rgba(3,57,84,.38),0 12px 28px -20px rgba(13,173,210,.24);transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s ease;animation:booking-hero-float 7s ease-in-out 1s infinite}
+    .booking-hero-frame:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.28) 47%,transparent 65%);transform:translateX(-120%);transition:opacity .3s ease}
+    .booking-hero-photo{transition:transform .8s cubic-bezier(.2,.75,.25,1)}
+    @media(hover:hover) and (pointer:fine){.booking-hero-frame:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 38px 82px -32px rgba(3,57,84,.42),0 18px 35px -18px rgba(13,173,210,.34)}.booking-hero-frame:hover:after{opacity:1;animation:booking-hero-shine 1.1s ease forwards}.booking-hero-frame:hover .booking-hero-photo{transform:scale(1.045)}}
+    @keyframes booking-hero-enter{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes booking-hero-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+    @keyframes booking-hero-glow{0%,100%{opacity:.65;transform:scale(.98)}50%{opacity:1;transform:scale(1.025)}}
+    @keyframes booking-hero-shine{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+    @media(prefers-reduced-motion:reduce){.booking-hero-visual,.booking-hero-glow,.booking-hero-frame{animation:none!important}.booking-hero-frame,.booking-hero-photo{transition:none!important}}
   </style>
 </head>
 <body class="antialiased">
@@ -116,10 +127,10 @@
             </div>
           </div>
 
-          <div class="relative mx-auto w-full max-w-[560px] lg:ml-auto">
-            <div class="absolute -inset-5 rounded-[42px] bg-gradient-to-br from-[#BDEBF4] via-white to-[#D9F4F8] blur-xl" aria-hidden="true"></div>
-            <div class="relative overflow-hidden rounded-[30px] border border-white/80 bg-white shadow-[0_28px_70px_-35px_rgba(3,57,84,.38)]">
-              <img src="/assets/images/giao_nhan_tan-noi.jpg" alt="Nhân viên An Laundry giao quần áo đã giặt sấy tận nhà cho khách hàng" class="block aspect-[4/3] w-full object-cover" width="560" height="420" loading="eager" fetchpriority="high" />
+          <div class="relative mx-auto w-full max-w-[560px] lg:ml-auto booking-hero-visual">
+            <div class="booking-hero-glow absolute -inset-5 rounded-[42px] bg-gradient-to-br from-[#BDEBF4] via-white to-[#D9F4F8] blur-xl" aria-hidden="true"></div>
+            <div class="booking-hero-frame relative overflow-hidden rounded-[30px] border border-white/80 bg-white">
+              <img src="/assets/images/giao_nhan_tan-noi.jpg" alt="Nhân viên An Laundry giao quần áo đã giặt sấy tận nhà cho khách hàng" class="booking-hero-photo block aspect-[4/3] w-full object-cover" width="560" height="420" loading="eager" fetchpriority="high" />
             </div>
           </div>
         </div>
