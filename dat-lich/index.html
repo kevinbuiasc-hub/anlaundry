@@ -96,9 +96,34 @@
       footer .text-xs { font-size:13px; }
     }
 
+  
+    /* Shared promotional popup */
+    #anPopupOverlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,57,84,.72);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+    #anPopupOverlay.is-visible{opacity:1;visibility:visible}
+    #anPopupDialog{position:relative;width:min(92vw,760px);max-height:calc(100vh - 32px);display:flex;align-items:center;justify-content:center;transform:scale(.97);transition:transform .2s ease}
+    #anPopupOverlay.is-visible #anPopupDialog{transform:scale(1)}
+    #anPopupLink{display:block;max-width:100%;max-height:calc(100vh - 32px)}
+    #anPopupImage{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 32px);object-fit:contain;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+    #anPopupClose{position:absolute;top:-12px;right:-12px;z-index:1;display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:2px solid #fff;border-radius:9999px;background:#033954;color:#fff;font-size:27px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+    #anPopupClose:hover{background:#0DADD2}
+    @media(max-width:480px){#anPopupOverlay{padding:18px}#anPopupImage{border-radius:12px}#anPopupClose{top:-12px;right:-10px;width:38px;height:38px}}
+    @media(prefers-reduced-motion:reduce){#anPopupOverlay,#anPopupDialog{transition:none}}
+
   </style>
 </head>
 <body class="antialiased">
+
+  <!-- Homepage-matched promotional popup -->
+  <div id="anPopupOverlay" aria-hidden="true">
+    <div id="anPopupDialog" role="dialog" aria-modal="true" aria-label="Thông tin khuyến mãi An Laundry">
+      <button id="anPopupClose" type="button" aria-label="Đóng quảng cáo">&times;</button>
+      <a id="anPopupLink" href="https://www.facebook.com/share/p/1FFAFfDpDa/" target="_blank" rel="noopener noreferrer" aria-label="Xem bài viết khuyến mãi của An Laundry trên Facebook">
+        <img id="anPopupImage" src="/assets/images/Popup.jpg?v=20261215" alt="Thông tin quảng cáo và ưu đãi từ An Laundry">
+      </a>
+    </div>
+  </div>
+
+
   <header class="sticky top-0 z-40 border-b border-brand-gray/80 bg-white/95 backdrop-blur-md transition-all">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
       <a href="/#top" class="group flex items-center" aria-label="Trang chủ An Laundry">
@@ -526,6 +551,21 @@
       mobileMenuBtn.setAttribute("aria-label","Mở menu điều hướng");
     }));
     syncDelivery();updateSummary();
+  
+    // Promotional popup: show 1 second after landing, auto-close 5 seconds later.
+    (() => {
+      const overlay=document.getElementById("anPopupOverlay");
+      const closeButton=document.getElementById("anPopupClose");
+      if(!overlay||!closeButton)return;
+      let closeTimer,previousOverflow="";
+      const closePopup=()=>{window.clearTimeout(closeTimer);overlay.classList.remove("is-visible");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=previousOverflow;};
+      const openPopup=()=>{previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";overlay.classList.add("is-visible");overlay.setAttribute("aria-hidden","false");closeButton.focus({preventScroll:true});closeTimer=window.setTimeout(closePopup,5000);};
+      closeButton.addEventListener("click",closePopup);
+      overlay.addEventListener("click",event=>{if(event.target===overlay)closePopup();});
+      document.addEventListener("keydown",event=>{if(event.key==="Escape"&&overlay.classList.contains("is-visible"))closePopup();});
+      window.setTimeout(openPopup,1000);
+    })();
+
   </script>
 </body>
 </html>
