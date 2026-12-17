@@ -122,12 +122,53 @@ export function startDemo(root, exitToLogin) {
   }
   function statusPill(s){return `<span class="state-pill state-${s}">${statusLabel(s)}</span>`;}
   function orders(el){
-    const rows=visibleOrders().sort((a,b)=>b.date.localeCompare(a.date)).map(o=>`<tr><td><strong>${o.id}</strong><div class="employee-sub">${esc(o.note)}</div></td><td>${esc(customer(o.customerId)?.name||"Khách lẻ")}<div class="employee-sub">${esc(customer(o.customerId)?.phone||"")}</div></td><td>${o.branch}</td><td>${o.date}</td><td>${money(orderTotal(o))}</td><td>${statusPill(o.status)}</td><td><select class="table-select" data-order-status="${o.id}">${["received","washing","ready","completed","cancelled"].map(s=>`<option value="${s}" ${s===o.status?"selected":""}>${statusLabel(s)}</option>`).join("")}</select></td></tr>`).join("");
+    const rows=visibleOrders().sort((a,b)=>b.date.localeCompare(a.date)).map(o=>`<tr><td><strong>${esc(o.id)}</strong><div class="employee-sub">${esc(o.note)}</div></td><td>${esc(customer(o.customerId)?.name||"Khách lẻ")}<div class="employee-sub">${esc(customer(o.customerId)?.phone||"")}</div></td><td>${esc(branchName(o.branch))}</td><td>${o.date}</td><td>${money(orderTotal(o))}</td><td>${statusPill(o.status)}</td><td><select class="table-select" data-order-status="${o.id}">${["received","washing","ready","completed","cancelled"].map(s=>`<option value="${s}" ${s===o.status?"selected":""}>${statusLabel(s)}</option>`).join("")}</select></td><td><button class="text-action" type="button" data-print-order="${esc(o.id)}">In phiếu</button></td></tr>`).join("");
     el.innerHTML=heading("ORDER MANAGEMENT","Đơn hàng","Tạo đơn, theo dõi trạng thái và kiểm tra số tiền từng đơn.",'<button class="btn" id="new-order">＋ Tạo đơn hàng</button>')+`
       <div class="stats">${stat("Tổng đơn",visibleOrders().length,"Trong phạm vi chi nhánh")}${stat("Đang xử lý",visibleOrders().filter(o=>["received","washing"].includes(o.status)).length,"Cần theo dõi")}${stat("Chờ nhận",visibleOrders().filter(o=>o.status==="ready").length,"Đã hoàn tất xử lý")}${stat("Đã hoàn tất",visibleOrders().filter(o=>o.status==="completed").length,"Đơn đã giao")}</div>
-      <div id="order-form-host"></div>${panel("Danh sách đơn hàng","Thay đổi trạng thái trực tiếp tại bảng",table(["Mã đơn","Khách hàng","Chi nhánh","Ngày nhận","Thành tiền","Trạng thái","Cập nhật"],rows))}`;
+      <div id="order-form-host"></div>${panel("Danh sách đơn hàng","Thay đổi trạng thái trực tiếp tại bảng",table(["Mã đơn","Khách hàng","Chi nhánh","Ngày nhận","Thành tiền","Trạng thái","Cập nhật","In phiếu"],rows))}`;
     document.querySelector("#new-order").addEventListener("click",()=>orderForm());
+    document.querySelectorAll("[data-print-order]").forEach(b=>b.addEventListener("click",()=>{const o=state.orders.find(x=>x.id===b.dataset.printOrder);if(o)printOrderReceipt(o);}));
     document.querySelectorAll("[data-order-status]").forEach(s=>s.addEventListener("change",()=>{const o=state.orders.find(o=>o.id===s.dataset.orderStatus);o.status=s.value;save();notice="Đã cập nhật trạng thái đơn "+o.id;render();}));
+  }
+  function printOrderReceipt(order){
+    const c=customer(order.customerId),paid=paidFor(order.id),total=orderTotal(order),due=Math.max(0,total-paid);
+    const items=order.items.map(item=>{const s=service(item.serviceId);return {name:s?.name||"Dịch vụ",unit:s?.unit||"",qty:Number(item.qty),price:Number(item.price),amount:Number(item.qty)*Number(item.price)};});
+    const b=state.branches.find(x=>x.id===order.branch);
+    const payments=state.payments.filter(p=>p.orderId===order.id&&p.status==="paid");
+    const w=window.open("","_blank","width=760,height=900");
+    if(!w){alert("Trình duyệt đang chặn cửa sổ in. Hãy cho phép pop-up rồi thử lại.");return;}
+    const safe=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const fmt=v=>new Intl.NumberFormat("vi-VN").format(Number(v||0))+"đ";
+    w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Phiếu đơn ${safe(order.id)} - An Laundry</title><style>
+      @page{size:A5;margin:12mm}*{box-sizing:border-box}body{font:13px Arial,sans-serif;color:#18394b;margin:0}.receipt{max-width:620px;margin:auto;padding:8px}
+      .brand{font-size:24px;font-weight:700;color:#0DADD2}.sub{font-size:10px;letter-spacing:1px;color:#667985;margin:3px 0 16px}
+      h1{text-align:center;color:#033954;font-size:18px;margin:12px 0 4px}.muted{text-align:center;color:#667985;font-size:10px;margin-bottom:16px}
+      .line{border-top:1px dashed #9bb2be;margin:12px 0}.section{font-weight:700;color:#033954;margin:14px 0 5px}
+      .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.label{color:#627783}.value{text-align:right;font-weight:600;max-width:68%;overflow-wrap:anywhere}
+      table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #e5edf1}th{font-size:10px;color:#667985}
+      td:last-child,th:last-child{text-align:right}.total{font-size:18px;color:#0DADD2;font-weight:700}.note{background:#f1f9fb;padding:9px;border-radius:7px;margin-top:10px}
+      .sign{display:flex;justify-content:space-around;text-align:center;margin-top:26px;font-weight:700}.sign small{display:block;font-weight:400;color:#667985;margin-top:4px}
+      .foot{text-align:center;color:#667985;font-size:10px;line-height:1.6;margin-top:20px}
+      @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+    </style></head><body><main class="receipt">
+      <div class="brand">AN LAUNDRY</div><div class="sub">GIẶT SẠCH · THƠM LÂU · AN TÂM MỖI NGÀY</div>
+      <h1>PHIẾU NHẬN ĐỒ / THANH TOÁN</h1><div class="muted">Mã đơn: <strong>${safe(order.id)}</strong> · Ngày: ${safe(order.date)}</div>
+      <div class="line"></div><div class="section">THÔNG TIN KHÁCH HÀNG</div>
+      <div class="row"><span class="label">Họ tên</span><span class="value">${safe(c?.name||"Khách lẻ")}</span></div>
+      <div class="row"><span class="label">Điện thoại</span><span class="value">${safe(c?.phone||"—")}</span></div>
+      <div class="section">CHI TIẾT DỊCH VỤ</div>
+      <table><thead><tr><th>Dịch vụ</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody>${items.map(i=>`<tr><td>${safe(i.name)}</td><td>${safe(i.qty)} ${safe(i.unit)}</td><td>${fmt(i.price)}</td><td>${fmt(i.amount)}</td></tr>`).join("")}</tbody></table>
+      <div class="row"><span class="label">Tổng cộng</span><span class="value total">${fmt(total)}</span></div>
+      <div class="row"><span class="label">Đã thanh toán</span><span class="value">${fmt(paid)}</span></div>
+      <div class="row"><span class="label">Còn phải thu</span><span class="value total">${fmt(due)}</span></div>
+      <div class="row"><span class="label">Trạng thái đơn</span><span class="value">${safe(statusLabel(order.status))}</span></div>
+      <div class="row"><span class="label">Chi nhánh</span><span class="value">${safe(b?.name||order.branch)} · ${safe(b?.address||"")}</span></div>
+      ${payments.length?`<div class="section">LỊCH SỬ THANH TOÁN</div>${payments.map(p=>`<div class="row"><span class="label">${safe(p.date)} · ${p.method==="cash"?"Tiền mặt":"Chuyển khoản"}</span><span class="value">${fmt(p.amount)}</span></div>`).join("")}`:""}
+      ${order.note?`<div class="note"><strong>Ghi chú:</strong> ${safe(order.note)}</div>`:""}
+      <div class="sign"><div>Khách hàng<small>Ký xác nhận</small></div><div>An Laundry<small>Người nhận đồ</small></div></div>
+      <div class="foot">Hotline: 0839 649 049<br>Giặt sạch · Thơm lâu · An tâm mỗi ngày</div>
+    </main><script>window.onload=()=>window.print();<\/script></body></html>`);
+    w.document.close();
   }
   function orderForm(){
     const host=document.querySelector("#order-form-host");
