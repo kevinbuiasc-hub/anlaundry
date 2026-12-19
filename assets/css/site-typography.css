@@ -193,8 +193,6 @@ header nav[aria-label="Điều hướng chính"] a{
 :root{--brand-cyan-accessible:#087A95;--brand-cyan-hover-accessible:#066B83}
 .text-brand-cyan{color:var(--brand-cyan-accessible)!important}
 .bg-brand-cyan{background-color:var(--brand-cyan-accessible)!important}
-.hover\\:text-brand-cyan:hover,
-a:hover,a:focus-visible{ }
 .hover\\:bg-brand-cyanHover:hover{background-color:var(--brand-cyan-hover-accessible)!important}
 main .article-content a:hover,
 main .article-content a:focus-visible,
@@ -213,3 +211,7 @@ header nav[aria-label="Điều hướng di động"] a:hover,
 .text-white\\/75{color:rgba(255,255,255,.88)!important}
 .text-white\\/90{color:rgba(255,255,255,.94)!important}
 .text-white\\/95{color:rgba(255,255,255,.97)!important}
+
+/* Contrast-safe fallbacks for arbitrary brand-color utility classes. */
+.text-\\[\\#0DADD2\\]{color:#087A95!important}
+.bg-\\[\\#0DADD2\\]{background-color:#087A95!important}
