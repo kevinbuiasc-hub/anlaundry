@@ -187,3 +187,29 @@ header nav[aria-label="Điều hướng chính"] a{
     transition-duration:.01ms!important;
   }
 }
+
+
+/* Accessibility: WCAG AA contrast for brand text, links and primary actions. */
+:root{--brand-cyan-accessible:#087A95;--brand-cyan-hover-accessible:#066B83}
+.text-brand-cyan{color:var(--brand-cyan-accessible)!important}
+.bg-brand-cyan{background-color:var(--brand-cyan-accessible)!important}
+.hover\\:text-brand-cyan:hover,
+a:hover,a:focus-visible{ }
+.hover\\:bg-brand-cyanHover:hover{background-color:var(--brand-cyan-hover-accessible)!important}
+main .article-content a:hover,
+main .article-content a:focus-visible,
+main article a[href^="/blog/"]:hover,
+main article a[href^="/blog/"]:focus-visible,
+main #related-posts a:hover,
+main #related-posts a:focus-visible,
+main nav a.toc-link:hover,
+main nav a.toc-link:focus-visible{color:var(--brand-cyan-accessible)!important}
+header nav[aria-label="Điều hướng chính"] a:hover,
+header nav[aria-label="Điều hướng di động"] a:hover,
+#mobileMenu a:hover{color:var(--brand-cyan-accessible)!important}
+.bg-brand-navy .text-brand-cyan,
+.bg-\\[\\#033954\\] .text-brand-cyan,
+.bg-\\[\\#003154\\] .text-brand-cyan{color:#8BE5F4!important}
+.text-white\\/75{color:rgba(255,255,255,.88)!important}
+.text-white\\/90{color:rgba(255,255,255,.94)!important}
+.text-white\\/95{color:rgba(255,255,255,.97)!important}
