@@ -34,6 +34,8 @@
     .step-dot{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0DADD2;color:white;font-size:12px;font-weight:700;flex:none}
     .choice{border:1px solid #E2E8F0;border-radius:14px;background:white;transition:.18s}
     .choice[aria-pressed=true]{border:1.5px solid #0DADD2;background:#F0FBFE;box-shadow:0 0 0 2px #0DADD212}
+    #serviceChoices .service-option.is-selected{border:1.5px solid #0DADD2;background:#F0FBFE;box-shadow:0 0 0 2px #0DADD212}
+    #serviceChoices .service-checkbox{width:18px;height:18px;accent-color:#087A95;flex:none}
     .slot[aria-pressed=true]{background:#0DADD2;color:white;border-color:#0DADD2}
     input[type=range]{accent-color:#0DADD2}
     a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0DADD255;outline-offset:2px}
@@ -571,6 +573,7 @@
       e.preventDefault();syncDelivery();updateSummary();
       if(!form.reportValidity())return;
       if(!pickup.value.trim()||(!same.checked&&!deliveryVisible.value.trim())){showMessage("Vui lòng nhập đầy đủ địa chỉ nhận và giao đồ.",false);return;}
+      if(!selectedServiceNames().length){showMessage("Vui lòng chọn ít nhất một loại đồ cần giặt.",false);document.getElementById("serviceChoices").scrollIntoView({behavior:"smooth",block:"center"});return;}
       if(!GOOGLE_SCRIPT_URL||GOOGLE_SCRIPT_URL.includes("PASTE_")){showMessage("Hệ thống đặt lịch chưa được kết nối. Vui lòng gọi 0839 649 049.",false);return;}
       const button=document.getElementById("submitButton");button.disabled=true;button.textContent="ĐANG GỬI YÊU CẦU…";showMessage("Đang gửi yêu cầu đặt lịch…",true);
       const listener=event=>{
