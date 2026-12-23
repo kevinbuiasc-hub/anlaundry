@@ -246,14 +246,18 @@
           </section>
 
           <section class="border-t border-slate-100 p-5 sm:p-7">
-            <div class="mb-5 flex items-center gap-3"><span class="step-dot">4</span><div><h2 class="text-base font-semibold text-brand-ink">Dịch vụ & ghi chú</h2><p class="text-[11px] text-slate-500">Chọn loại dịch vụ và ước tính khối lượng quần áo</p></div></div>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <button type="button" class="choice service-card p-4 text-left" data-service="clothes" aria-pressed="true"><div class="flex items-start justify-between gap-2"><span class="text-sm font-bold text-brand-ink">Quần áo hằng ngày</span><span class="whitespace-nowrap rounded-full bg-brand-cyan px-2 py-1 text-[9px] font-bold text-white">15.000đ/kg</span></div><p class="mt-3 text-[11px] leading-5 text-slate-500">Giặt riêng từng đơn, sấy khô và gấp gọn ngăn nắp.</p></button>
-              <button type="button" class="choice service-card p-4 text-left" data-service="bulky" aria-pressed="false"><div class="flex items-start justify-between gap-2"><span class="text-sm font-bold text-brand-ink">Chăn mền & đồ lớn</span><span class="rounded-full bg-brand-cyanSoft px-2 py-1 text-[9px] font-bold text-brand-cyan">Báo giá tại quầy</span></div><p class="mt-3 text-[11px] leading-5 text-slate-500">Chăn mền, ga giường, rèm cửa và thú bông các loại.</p></button>
+            <div class="mb-5 flex items-center gap-3"><span class="step-dot">4</span><div><h2 class="text-base font-semibold text-brand-ink">Bạn cần giặt những loại đồ nào?</h2><p class="text-[11px] text-slate-500">Có thể chọn nhiều loại · Chỉ mất vài giây</p></div></div>
+            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3" id="serviceChoices">
+              <label class="service-option choice flex min-h-[54px] cursor-pointer items-center gap-2.5 p-3" data-service-option="clothes"><input type="checkbox" name="serviceTypes" value="Quần áo thường" checked class="service-checkbox"><span class="text-sm font-semibold text-brand-ink">Quần áo thường</span></label>
+              <label class="service-option choice flex min-h-[54px] cursor-pointer items-center gap-2.5 p-3" data-service-option="bedding"><input type="checkbox" name="serviceTypes" value="Chăn mền, ga giường, vỏ gối" class="service-checkbox"><span class="text-sm font-semibold text-brand-ink">Chăn mền, ga giường</span></label>
+              <label class="service-option choice flex min-h-[54px] cursor-pointer items-center gap-2.5 p-3" data-service-option="towels"><input type="checkbox" name="serviceTypes" value="Khăn tắm, khăn mặt" class="service-checkbox"><span class="text-sm font-semibold text-brand-ink">Khăn tắm, khăn mặt</span></label>
+              <label class="service-option choice flex min-h-[54px] cursor-pointer items-center gap-2.5 p-3" data-service-option="curtains"><input type="checkbox" name="serviceTypes" value="Rèm cửa" class="service-checkbox"><span class="text-sm font-semibold text-brand-ink">Rèm cửa</span></label>
+              <label class="service-option choice flex min-h-[54px] cursor-pointer items-center gap-2.5 p-3" data-service-option="plush"><input type="checkbox" name="serviceTypes" value="Thú bông" class="service-checkbox"><span class="text-sm font-semibold text-brand-ink">Thú bông</span></label>
+              <label class="service-option choice flex min-h-[54px] cursor-pointer items-center gap-2.5 p-3" data-service-option="other"><input type="checkbox" name="serviceTypes" value="Đồ khác" class="service-checkbox"><span class="text-sm font-semibold text-brand-ink">Đồ khác</span></label>
             </div>
-            <div class="mt-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4" id="weightPanel"><div class="mb-3 flex items-center justify-between"><label for="weight" class="text-xs font-bold text-brand-navy">Khối lượng quần áo ước tính</label><strong id="weightLabel" class="font-display text-sm text-brand-cyan">5 kg</strong></div><input id="weight" type="range" min="1" max="20" step="1" value="5" class="w-full"><div class="mt-2 flex justify-between text-[10px] text-slate-400"><span>~1 kg</span><span>~10 kg</span><span>~20 kg</span></div><div class="mt-3 flex flex-wrap gap-2"><button type="button" class="weight-preset rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold" data-weight="3">~3 kg</button><button type="button" class="weight-preset rounded-full border border-brand-cyan bg-brand-cyanSoft px-3 py-1.5 text-[10px] font-semibold text-brand-cyan" data-weight="5">~5 kg</button><button type="button" class="weight-preset rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold" data-weight="8">~8 kg</button><button type="button" class="weight-preset rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold" data-weight="12">~12 kg</button></div><p class="mt-3 text-right text-[9px] text-slate-400">Cân thực tế tại quầy</p></div>
-            <div class="mt-4"><label class="field-label" for="note">Ghi chú (không bắt buộc)</label><div class="mb-2 flex flex-wrap gap-2"><button type="button" class="note-preset rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-medium text-slate-600" data-note="Tách đồ trắng / màu">+ Tách đồ trắng / màu</button><button type="button" class="note-preset rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-medium text-slate-600" data-note="Hướng dẫn nhận đồ">+ Hướng dẫn nhận đồ</button><button type="button" class="note-preset rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-medium text-slate-600" data-note="Đồ cần lưu ý riêng">+ Đồ cần lưu ý riêng</button></div><textarea class="field text-sm" id="note" name="note" rows="3" maxlength="1000" placeholder="Nhập thêm lời nhắn cho nhân viên (nếu có)..."></textarea></div>
-            <input type="hidden" id="service" name="service" value="Quần áo hằng ngày | Ước tính 5 kg | 75.000đ">
+            <div class="mt-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4" id="weightPanel"><div class="mb-3 flex items-center justify-between"><label for="weight" class="text-xs font-bold text-brand-navy">Khối lượng quần áo ước tính</label><strong id="weightLabel" class="font-display text-sm text-brand-cyan">5 kg</strong></div><div class="flex flex-wrap gap-2"><button type="button" class="weight-preset rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold" data-weight="3">~3 kg</button><button type="button" class="weight-preset rounded-full border border-brand-cyan bg-brand-cyanSoft px-4 py-2 text-xs font-semibold text-brand-cyan" data-weight="5" aria-pressed="true">~5 kg</button><button type="button" class="weight-preset rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold" data-weight="8">~8 kg</button><button type="button" class="weight-preset rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold" data-weight="12">~12 kg</button></div><p class="mt-3 text-right text-[10px] text-slate-400">Nhân viên sẽ cân và xác nhận tại quầy.</p></div>
+            <div class="mt-4"><label class="field-label" for="note">Ghi chú thêm (không bắt buộc)</label><textarea class="field text-sm" id="note" name="note" rows="2" maxlength="1000" placeholder="Yêu cầu đặc biệt nếu có..."></textarea></div>
+            <input type="hidden" id="service" name="service" value="Quần áo thường | Ước tính 5 kg | 75.000đ">
             <div class="hidden" aria-hidden="true"><label for="website">Không điền mục này</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           </section>
           <div class="flex flex-col gap-3 border-t border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7"><p class="text-[10px] leading-5 text-slate-400">Chi phí chỉ là dự kiến và sẽ được xác nhận trước khi giặt.</p><button id="submitButton" type="submit" class="inline-flex items-center justify-center gap-3 rounded-full bg-brand-cyan px-6 py-3.5 text-sm font-bold text-white shadow-cyan-glow transition hover:-translate-y-0.5 hover:bg-brand-cyanHover disabled:opacity-60">Xác nhận đặt lịch <span aria-hidden="true">➜</span></button></div>
@@ -471,33 +475,49 @@
       document.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
       timeInput.value=btn.dataset.time;updateSummary();
     }));
-    let serviceType="clothes";
-    document.querySelectorAll(".service-card").forEach(btn=>btn.addEventListener("click",()=>{
-      serviceType=btn.dataset.service;
-      document.querySelectorAll(".service-card").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
-      document.getElementById("weightPanel").classList.toggle("opacity-50",serviceType==="bulky");
+    const serviceCheckboxes=[...document.querySelectorAll(".service-checkbox")];
+    serviceCheckboxes.forEach(input=>{input.dataset.serviceOption=input.closest(".service-option").dataset.serviceOption;});
+    const hasClothes=()=>serviceCheckboxes.some(input=>input.checked&&input.dataset.serviceOption==="clothes");
+    function selectedServiceNames(){return serviceCheckboxes.filter(input=>input.checked).map(input=>input.value);}
+    function syncServiceChoices(){
+      document.querySelectorAll(".service-option").forEach(label=>{
+        const input=label.querySelector("input");
+        label.setAttribute("aria-checked",String(input.checked));
+        label.classList.toggle("is-selected",input.checked);
+      });
+      document.getElementById("weightPanel").classList.toggle("hidden",!hasClothes());
       updateSummary();
-    }));
-    document.querySelectorAll(".weight-preset").forEach(btn=>btn.addEventListener("click",()=>{weight.value=btn.dataset.weight;updateSummary();}));
-    weight.addEventListener("input",updateSummary);
-    document.querySelectorAll(".note-preset").forEach(btn=>btn.addEventListener("click",()=>{
-      const note=document.getElementById("note");const t=btn.dataset.note;
-      note.value=note.value?note.value+"; "+t:t;
+    }
+    serviceCheckboxes.forEach(input=>input.addEventListener("change",syncServiceChoices));
+    document.querySelectorAll(".weight-preset").forEach(btn=>btn.addEventListener("click",()=>{
+      weight.value=btn.dataset.weight;
+      document.querySelectorAll(".weight-preset").forEach(x=>{
+        const active=x===btn;
+        x.setAttribute("aria-pressed",String(active));
+        x.classList.toggle("border-brand-cyan",active);
+        x.classList.toggle("bg-brand-cyanSoft",active);
+        x.classList.toggle("text-brand-cyan",active);
+        x.classList.toggle("border-slate-200",!active);
+        x.classList.toggle("bg-white",!active);
+      });
+      updateSummary();
     }));
     function money(n){return new Intl.NumberFormat("vi-VN").format(n)+"đ";}
     function updateSummary(){
       const kg=Number(weight.value);document.getElementById("weightLabel").textContent=kg+" kg";
-      const price=serviceType==="clothes"?kg*15000:null;
-      const serviceName=serviceType==="clothes"?"Quần áo hằng ngày":"Chăn mền & đồ lớn";
+      const selected=selectedServiceNames();
+      const clothesSelected=hasClothes();
+      const price=clothesSelected?kg*15000:null;
+      const serviceName=selected.length?selected.join(", "):"Chưa chọn loại đồ";
       document.getElementById("summaryName").textContent=document.getElementById("customerName").value.trim()||"Chưa nhập thông tin";
       document.getElementById("summaryPickup").textContent=pickup.value||"Chưa nhập địa chỉ";
       document.getElementById("summaryDelivery").textContent=same.checked?"Như địa chỉ nhận đồ":(deliveryVisible.value||"Chưa nhập địa chỉ");
       document.getElementById("summaryDate").textContent=(dateInput.value?new Date(dateInput.value+"T00:00:00").toLocaleDateString("vi-VN"):"Chưa chọn ngày")+" · "+timeInput.value;
-      document.getElementById("summaryService").textContent=serviceName+(serviceType==="clothes"?" (~"+kg+" kg)":" · Báo giá tại quầy");
-      document.getElementById("summaryWeight").textContent=price===null?"Báo giá":money(price);
+      document.getElementById("summaryService").textContent=serviceName+(clothesSelected?" (~"+kg+" kg)":" · Báo giá tại quầy");
+      document.getElementById("summaryWeight").textContent=price===null?"Nhân viên báo giá":money(price);
       document.getElementById("summaryPrice").textContent=price===null?"Báo giá tại quầy":money(price);
       document.getElementById("summaryPrice").classList.toggle("text-cyan-300",price!==null);
-      document.getElementById("service").value=serviceName+" | "+(serviceType==="clothes"?"Ước tính "+kg+" kg | "+money(price):"Báo giá tại quầy");
+      document.getElementById("service").value=serviceName+(clothesSelected?" | Ước tính quần áo "+kg+" kg | Tạm tính "+money(price):" | Nhân viên kiểm tra và báo giá tại quầy");
     }
     ["customerName","phone"].forEach(id=>document.getElementById(id).addEventListener("input",updateSummary));
     dateInput.addEventListener("change",()=>{dateQuick.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.date===dateInput.value)));updateSummary();});
@@ -564,12 +584,12 @@
             delivery:same.checked?pickup.value.trim():deliveryVisible.value.trim(),
             date:dateInput.value?new Date(dateInput.value+"T00:00:00").toLocaleDateString("vi-VN"):"",
             time:timeInput.value,
-            service:serviceType==="clothes"?"Quần áo hằng ngày":"Chăn mền & đồ lớn",
-            weight:serviceType==="clothes"?weight.value+" kg":"Báo giá tại quầy",
-            price:serviceType==="clothes"?money(Number(weight.value)*15000):"Báo giá tại quầy",
+            service:selectedServiceNames().join(", "),
+            weight:hasClothes()?weight.value+" kg":"Nhân viên kiểm tra tại quầy",
+            price:hasClothes()?money(Number(weight.value)*15000):"Báo giá tại quầy",
             note:document.getElementById("note").value.trim()
           };
-          openThankYou();form.reset();pickup.value="";pickup.readOnly=false;pickup.placeholder="Ví dụ: 18A Đường số 16, Hiệp Bình, TP. Hồ Chí Minh";document.querySelectorAll("[data-branch]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.branch==="custom")));same.checked=true;dateInput.value=isoDate(today);timeInput.value="09:00 – 11:30";weight.value=5;syncDelivery();updateSummary();}
+          openThankYou();form.reset();pickup.value="";pickup.readOnly=false;pickup.placeholder="Ví dụ: 18A Đường số 16, Hiệp Bình, TP. Hồ Chí Minh";document.querySelectorAll("[data-branch]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.branch==="custom")));same.checked=true;dateInput.value=isoDate(today);timeInput.value="09:00 – 11:30";weight.value=5;serviceCheckboxes.forEach(input=>{input.checked=input.dataset.serviceOption==="clothes";});syncServiceChoices();syncDelivery();updateSummary();}
         else showMessage(event.data.message||"Chưa gửi được yêu cầu. Vui lòng gọi 0839 649 049.",false);
       };
       window.addEventListener("message",listener);
