@@ -24,6 +24,29 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdro
 a:focus-visible,button:focus-visible{outline:3px solid rgba(0,169,210,.45);outline-offset:3px}
 @media(max-width:1100px){.navlinks{gap:10px;font-size:10px}.logo{width:170px}.hero-grid{gap:35px}}@media(max-width:980px){.navlinks{display:none}.menu{display:block}.hero-grid,.story,.promise{grid-template-columns:1fr}.hero-grid{gap:34px}.hero-photo>img{height:380px}.story-img{height:360px}.services,.process{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.wrap{width:min(100% - 30px,1160px)}.nav{height:70px}.logo{width:150px}.nav .btn{padding:10px 14px;font-size:12px}.nav .btn span:last-child{display:none}.hero{padding:42px 0 52px}h1{font-size:39px}.lead{font-size:15px}.hero-photo>img{height:280px;border-radius:22px}.float{left:10px;bottom:10px;padding:12px 14px}.section{padding:60px 0}.head{margin-bottom:30px}.story-img{height:270px}.values{grid-template-columns:1fr}.services,.process,.branches{grid-template-columns:1fr}.service img{height:190px}.panel{padding:28px}.branch img{height:190px}.footer-grid{display:block}.footer-links{margin-top:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 
+/* Image hover interactions */
+@media (hover:hover) and (pointer:fine){
+ .hero-photo>img,.story-img,.service img,.branch>img{
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .45s ease,box-shadow .45s ease;
+  will-change:transform;
+ }
+ .hero-photo{overflow:hidden;border-radius:30px}
+ .hero-photo>img{border-radius:30px}
+ .hero-photo:hover>img,.story-img:hover{
+  transform:scale(1.035);
+  filter:saturate(1.08) contrast(1.02);
+ }
+ .service img,.branch>img{transform:scale(1);filter:saturate(1)}
+ .service:hover img,.branch:hover>img{
+  transform:scale(1.055);
+  filter:saturate(1.1) contrast(1.03);
+ }
+ .service:hover img{box-shadow:0 8px 22px rgba(3,57,84,.12)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-photo>img,.story-img,.service img,.branch>img{transition:none!important}
+}
+
 /* UX refinements */
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--navy);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);font-weight:700}
 .skip-link:focus{top:12px}
