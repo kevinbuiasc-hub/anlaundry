@@ -68,52 +68,109 @@
     };
   </script>
 
-  <!-- LocalBusiness structured data: each branch is represented separately. -->
+  <!-- Entity SEO: An Laundry brand and its verified business locations. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "#organization",
-        "name": "An Laundry"
+        "@id": "https://www.anlaundry.com/#organization",
+        "name": "An Laundry",
+        "url": "https://www.anlaundry.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://www.anlaundry.com/#logo",
+          "url": "https://www.anlaundry.com/assets/Logo%20An%20Laundry.svg",
+          "contentUrl": "https://www.anlaundry.com/assets/Logo%20An%20Laundry.svg",
+          "caption": "Logo An Laundry"
+        },
+        "image": "https://www.anlaundry.com/assets/thumnailwebsite.png",
+        "description": "An Laundry cung cấp dịch vụ giặt sấy quần áo, giặt khăn, chăn mền và hỗ trợ giao nhận theo yêu cầu tại Thành phố Hồ Chí Minh. Quần áo được kiểm tra, cân tại quầy và giặt riêng từng đơn; chi phí được xác nhận trước khi giặt.",
+        "telephone": "+84839649049",
+        "email": "giatsayanlaundry@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+84839649049",
+          "email": "giatsayanlaundry@gmail.com",
+          "contactType": "customer service",
+          "availableLanguage": ["Vietnamese"]
+        },
+        "subOrganization": [
+          { "@id": "https://www.anlaundry.com/#hiep-binh" },
+          { "@id": "https://www.anlaundry.com/#hoa-hung" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.anlaundry.com/#website",
+        "url": "https://www.anlaundry.com/",
+        "name": "An Laundry",
+        "publisher": { "@id": "https://www.anlaundry.com/#organization" },
+        "inLanguage": "vi-VN"
       },
       {
         "@type": "DryCleaningOrLaundry",
-        "@id": "#hiep-binh",
-        "name": "An Laundry Hiệp Bình",
-        "parentOrganization": { "@id": "#organization" },
-        "description": "Dịch vụ giặt sấy quần áo, giặt riêng từng đơn. Giá giặt sấy quần áo thông thường 15.000đ/kg, bao gồm giặt, sấy và gấp gọn.",
+        "@id": "https://www.anlaundry.com/#hiep-binh",
+        "name": "An Laundry – Hiệp Bình",
+        "url": "https://www.anlaundry.com/#locations",
+        "parentOrganization": { "@id": "https://www.anlaundry.com/#organization" },
+        "image": "https://www.anlaundry.com/assets/thumnailwebsite.png",
+        "description": "Chi nhánh An Laundry tại Hiệp Bình, TP. Hồ Chí Minh, cung cấp dịch vụ giặt sấy quần áo, giặt riêng từng đơn và hỗ trợ giao nhận theo yêu cầu.",
         "telephone": "+84839649049",
-        "priceRange": "15.000đ/kg",
-        "openingHours": "Mo-Su 07:00-21:00",
+        "email": "giatsayanlaundry@gmail.com",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "07:00",
+          "closes": "21:00"
+        },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "18A Đường số 16, Khu phố 48, Hiệp Bình (Linh Đông cũ)",
+          "streetAddress": "18A Đường số 16, Khu phố 48, Hiệp Bình",
           "addressLocality": "Thành phố Hồ Chí Minh",
+          "addressRegion": "Thành phố Hồ Chí Minh",
           "addressCountry": "VN"
-        }
+        },
+        "hasMap": "https://maps.app.goo.gl/i3yQvZuNsfNynfBv6",
+        "areaServed": {
+          "@type": "City",
+          "name": "Thành phố Hồ Chí Minh"
+        },
+        "parentOrganization": { "@id": "https://www.anlaundry.com/#organization" }
       },
       {
         "@type": "DryCleaningOrLaundry",
-        "@id": "#hoa-hung",
-        "name": "An Laundry Hòa Hưng",
-        "parentOrganization": { "@id": "#organization" },
-        "description": "Dịch vụ giặt sấy quần áo, giặt riêng từng đơn. Giá giặt sấy quần áo thông thường 15.000đ/kg, bao gồm giặt, sấy và gấp gọn.",
+        "@id": "https://www.anlaundry.com/#hoa-hung",
+        "name": "An Laundry – Hòa Hưng",
+        "url": "https://www.anlaundry.com/#locations",
+        "parentOrganization": { "@id": "https://www.anlaundry.com/#organization" },
+        "image": "https://www.anlaundry.com/assets/thumnailwebsite.png",
+        "description": "Chi nhánh An Laundry tại Hòa Hưng, TP. Hồ Chí Minh, cung cấp dịch vụ giặt sấy quần áo và hỗ trợ giao nhận theo yêu cầu.",
         "telephone": "+84839649049",
-        "priceRange": "15.000đ/kg",
-        "openingHours": "Mo-Su 07:00-21:00",
+        "email": "giatsayanlaundry@gmail.com",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "07:00",
+          "closes": "21:00"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "463B/84 Cách Mạng Tháng 8, Hòa Hưng",
           "addressLocality": "Thành phố Hồ Chí Minh",
+          "addressRegion": "Thành phố Hồ Chí Minh",
           "addressCountry": "VN"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=463B%2F84%20C%C3%A1ch%20M%E1%BA%A1ng%20Th%C3%A1ng%208%2C%20H%C3%B2a%20H%C6%B0ng%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+        "areaServed": {
+          "@type": "City",
+          "name": "Thành phố Hồ Chí Minh"
         }
       }
     ]
   }
   </script>
-
   <style>
 :root {
       --color-text-primary: #383838;
